@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "name": "Contains Duplicate",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/contains-duplicate/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 HashSet\n\n### Counter Questions They'll Ask\n- What if you can't use extra space? \u2192 Sort + adjacent compare, O(n log n) O(1) space\n- What if duplicates must be within k indices? \u2192 LC 219, sliding window HashSet\n- What if duplicates within k distance in value too? \u2192 LC 220, TreeSet/sorted set\n- Can you do O(n) without a hashmap? \u2192 Only if values bounded \u2192 bucket/counting sort\n- What's worst case with hash collisions? \u2192 O(n\u00b2) \u2014 they want you to know this\n\n### Edge Cases\n- Empty array \u2192 `false`\n- Single element \u2192 `false`\n- All elements identical \u2192 `true`, early exit on second element\n- Negative numbers \u2192 HashSet handles fine\n- Integer.MIN_VALUE / Integer.MAX_VALUE \u2192 no issue with HashSet, danger in LC 220 subtraction (use `long`)\n\n### Follow-ups on Your Own Solution\n- Are you returning `true` immediately on first duplicate found?\n- Did you pre-size your HashMap? `new HashMap<>(n)` avoids rehashing overhead\n- BitSet optimization if values in range [0, n]\n\n### The Real Trap Question\n*\"What if the array is a stream and you can't store all elements?\"*\n\u2192 Bloom Filter. Explain false positive tradeoff \u2014 no false negatives, possible false positives.\n\n---"
+  },
+  {
+    "id": 2,
+    "name": "Valid Anagram",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/valid-anagram/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 int[26] frequency array\n\n### Counter Questions They'll Ask\n- What if input contains Unicode / non-ASCII characters? \u2192 HashMap<Character, Integer> instead of int[26]\n- What if you have to check k strings are all anagrams of each other? \u2192 Sort each, compare to first\n- What if strings are very large (streaming)? \u2192 Rolling frequency count\n- Can you do it without extra space? \u2192 Sort both strings in-place, compare \u2014 O(n log n)\n- What if case-insensitive? \u2192 Lowercase before processing\n\n### Edge Cases\n- Different lengths \u2192 immediately `false`\n- Empty strings \u2192 both empty = `true`\n- Single character strings \u2192 direct compare\n- Same string \u2192 `true`\n- All same characters \u2192 `\"aaa\"` vs `\"aaa\"` \u2192 `true`\n\n### Follow-ups on Your Own Solution\n- Did you check lengths first before building frequency array?\n- int[26] only works for lowercase English \u2014 did you mention this constraint?\n- Can reduce to one array: increment for s, decrement for t, check all zeros\n\n### The Real Trap Question\n*\"Group all anagrams together from a list of strings.\"* \u2192 LC 49. Key: sorted string as HashMap key. O(n * k log k) where k = avg string length.\n\n---"
+  },
+  {
+    "id": 3,
+    "name": "Two Sum",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/two-sum/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 HashMap (value \u2192 index)\n\n### Counter Questions They'll Ask\n- What if array is sorted? \u2192 Two pointers, O(n) time O(1) space\n- What if you need all pairs, not just one? \u2192 Collect all, watch for duplicates\n- What if numbers can repeat and you need unique pairs? \u2192 Use set of pairs\n- Three Sum? \u2192 LC 15. Sort + two pointers, O(n\u00b2)\n- Four Sum? \u2192 LC 18. O(n\u00b3) or O(n\u00b2) with HashMap\n- What if no solution guaranteed? \u2192 Return empty / -1, clarify before coding\n\n### Edge Cases\n- Same element used twice: `[3,3]`, target=6 \u2192 must return both indices 0 and 1\n- Negative numbers \u2192 HashMap handles fine\n- Zero in array \u2192 valid value, don't skip\n- Multiple valid pairs \u2192 problem says one answer, but clarify\n- Empty array \u2192 no solution\n\n### Follow-ups on Your Own Solution\n- Are you storing `complement \u2192 index` or `value \u2192 index`? (same thing, just framing)\n- Do you handle the case where complement equals current element? (checking `map.get(complement) != i`)\n- One-pass vs two-pass HashMap \u2014 can you do it one-pass?\n\n### The Real Trap Question\n*\"What if the input array is too large to fit in memory?\"*\n\u2192 External sort \u2192 two-pointer on sorted chunks. Or hash partitioning across machines.\n\n---"
+  },
+  {
+    "id": 4,
+    "name": "Group Anagrams",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/group-anagrams/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n * k log k) \u2014 sort each word as key in HashMap\n\n### Counter Questions They'll Ask\n- Can you do better than O(k log k) per word? \u2192 Yes: use character frequency as key `int[26]` \u2192 O(n*k)\n- What if strings have Unicode? \u2192 HashMap<Character,Integer> as key (or encoded string)\n- What if you need groups sorted? \u2192 Sort the values in result\n- Memory constraint \u2014 input is huge? \u2192 Stream and flush groups periodically\n- What defines an anagram if case-insensitive? \u2192 Clarify, then lowercase\n\n### Edge Cases\n- Empty string `\"\"` \u2192 valid group by itself (or grouped with other empty strings)\n- Single character strings \u2192 each is its own group unless duplicated\n- All strings identical \u2192 one group with all of them\n- Mixed case \u2192 clarify constraint\n- Array with one string \u2192 one group\n\n### Follow-ups on Your Own Solution\n- Sorted string key vs frequency array key \u2014 know time complexity of each\n- Arrays.toString(int[26]) trick to use frequency array as HashMap key in Java\n- Why not use sorted string as key? It works but is slower\n\n### The Real Trap Question\n*\"How do you scale this to group anagrams across a distributed system with billions of strings?\"*\n\u2192 MapReduce: Map phase sorts each string and emits (sortedKey, originalString). Reduce phase groups by key.\n\n---"
+  },
+  {
+    "id": 5,
+    "name": "Top K Frequent Elements",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 bucket sort. O(n log k) \u2014 min-heap\n\n### Counter Questions They'll Ask\n- What's the difference between heap and bucket sort approach here? \u2192 Heap: O(n log k), Bucket: O(n)\n- What if k = n? \u2192 Return all elements, any order\n- What if there are ties in frequency? \u2192 Clarify \u2014 problem says answer is unique, but ask\n- Can you do it in O(n)? \u2192 Yes, bucket sort: index = frequency, bucket = list of elements\n- What if streaming input? \u2192 Approximate with Count-Min Sketch\n\n### Edge Cases\n- k = 1 \u2192 most frequent element only\n- All elements have same frequency \u2192 any k elements valid\n- Single element array \u2192 return that element\n- k equals length of unique elements \u2192 return all unique\n- Negative numbers \u2192 frequency counting works fine\n\n### Follow-ups on Your Own Solution\n- Did you consider bucket sort or only heap?\n- Min-heap of size k vs max-heap of all \u2014 space tradeoff\n- QuickSelect approach: O(n) average, O(n\u00b2) worst\n\n### The Real Trap Question\n*\"Top K frequent in a stream where frequencies change over time?\"*\n\u2192 Heavy Hitters / Misra-Gries algorithm. Count-Min Sketch for approximate answer with O(1) space per query.\n\n---"
+  },
+  {
+    "id": 6,
+    "name": "Product of Array Except Self",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/product-of-array-except-self/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) extra space \u2014 prefix and suffix products in output array\n\n### Counter Questions They'll Ask\n- Can you use division? \u2192 Naive: total product / element. Fails with zeros.\n- What if array has one zero? \u2192 Only the zero-position gets non-zero product\n- What if array has two or more zeros? \u2192 All products are zero\n- Can you do it in O(1) space? \u2192 Yes, store prefix in output array, use running suffix variable\n- What if overflow is a concern? \u2192 Use long or BigInteger\n\n### Edge Cases\n- Array with one zero \u2192 all zeros except index of zero gets full product\n- Array with two zeros \u2192 entire output is zeros\n- Array with negative numbers \u2192 sign handling automatic through multiplication\n- Array of length 2 \u2192 `[a,b]` \u2192 output `[b,a]`\n- All ones \u2192 output is all ones\n\n### Follow-ups on Your Own Solution\n- Did you use O(n) extra space for prefix/suffix arrays, or O(1)?\n- Can you explain why division fails with zeros?\n- What's the index boundary handling in the prefix/suffix pass?\n\n### The Real Trap Question\n*\"What if the array is circular \u2014 product of all except self in a circular array?\"*\n\u2192 Two passes with modular index arithmetic, same prefix-suffix idea but wrap around.\n\n---"
+  },
+  {
+    "id": 7,
+    "name": "Valid Sudoku",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/valid-sudoku/",
+    "diff": "medium",
+    "article": "**Optimal:** O(1) \u2014 fixed 9x9 board, one pass with HashSets for rows, cols, 3x3 boxes\n\n### Counter Questions They'll Ask\n- How do you map cell (i,j) to its box index? \u2192 `(i/3)*3 + j/3`\n- Can you do it in O(1) space? \u2192 Board is fixed size, technically yes \u2014 27 sets of size 9\n- What if board size is N\u00d7N instead of 9\u00d79? \u2192 Same approach, O(N\u00b2) time\n- How do you validate AND solve? \u2192 Different problem (backtracking)\n- What data structure for seen values? \u2192 HashSet or boolean[10]\n\n### Edge Cases\n- Board with only dots \u2192 valid\n- Same number in same row \u2192 invalid\n- Same number in same column \u2192 invalid\n- Same number in same 3x3 box \u2192 invalid\n- '.' characters must be skipped\n\n### Follow-ups on Your Own Solution\n- Did you use 3 separate sets or encoded the position type into one set?\n- Encoding trick: store `(value, row)`, `(value, col)`, `(value, box)` in one HashSet as strings\n- Order of validation: row \u2192 col \u2192 box doesn't matter since it's one pass\n\n### The Real Trap Question\n*\"Now solve the Sudoku.\"* \u2192 LC 37. Backtracking with constraint propagation. Know the difference between validation (what you just did) and solving.\n\n---"
+  },
+  {
+    "id": 8,
+    "name": "Encode and Decode Strings",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/encode-and-decode-strings/",
+    "diff": "medium",
+    "article": "**Optimal:** Length-prefix encoding: `\"4#word\"` format\n\n### Counter Questions They'll Ask\n- Why not use a delimiter like comma? \u2192 Delimiter can appear in the string itself\n- Why not escape the delimiter? \u2192 Valid but complex; length-prefix is cleaner\n- What if string contains numbers and `#`? \u2192 Length-prefix still works because you read the exact length\n- Can you use a different separator? \u2192 Any character outside string charset, or length-prefix\n- What about binary data? \u2192 Serialize byte lengths\n\n### Edge Cases\n- Empty string in list \u2192 must encode/decode correctly, e.g., `\"0#\"`\n- Empty list \u2192 returns empty list, not list with one empty string\n- String containing `#` and numbers \u2192 length-prefix handles it\n- Very long strings \u2192 no issue\n- Single string \u2192 encode and decode back to single-element list\n\n### Follow-ups on Your Own Solution\n- Can you decode without scanning character by character? \u2192 Find `#`, parse number, slice\n- What's the time complexity of encode and decode? \u2192 O(total characters)\n- Is your solution stateless? Can it be called multiple times?\n\n### The Real Trap Question\n*\"Encode such that the encoded string is as short as possible.\"* \u2192 Compression territory: Huffman encoding, LZ77, run-length encoding. Opens up a full CS discussion.\n\n---"
+  },
+  {
+    "id": 9,
+    "name": "Longest Consecutive Sequence",
+    "topic": "Array & Hashing",
+    "link": "https://leetcode.com/problems/longest-consecutive-sequence/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 HashSet, only start counting from sequence starts (no n-1 in set)\n\n### Counter Questions They'll Ask\n- Why not sort? \u2192 O(n log n), but simpler. They want O(n).\n- Why check if `n-1` not in set before starting count? \u2192 Avoids redundant counting, ensures O(n) total\n- What if duplicates exist? \u2192 HashSet deduplicates automatically\n- What if array has all same elements? \u2192 Sequence length = 1\n- Union-Find approach? \u2192 Valid, more complex, same complexity\n\n### Edge Cases\n- Empty array \u2192 return 0\n- Single element \u2192 return 1\n- All consecutive \u2192 return n\n- All duplicates e.g. `[1,1,1]` \u2192 return 1\n- Negative numbers \u2192 HashSet handles negative integers fine\n\n### Follow-ups on Your Own Solution\n- Prove why it's O(n) even though there's a while loop inside the for loop \u2192 each element is visited at most twice\n- What if you need to return the actual sequence, not just length? \u2192 Track start of best sequence\n- Can you do it with O(1) space? \u2192 Only with sorting (O(n log n))\n\n### The Real Trap Question\n*\"What if the sequence doesn't have to be integers \u2014 what if it's dates or custom comparable objects?\"*\n\u2192 TreeSet for O(n log n) or custom hash with defined successor function.\n\n---\n\n# CATEGORY 2: TWO POINTERS\n\n---"
+  },
+  {
+    "id": 10,
+    "name": "Valid Palindrome",
+    "topic": "Two Pointers",
+    "link": "https://leetcode.com/problems/valid-palindrome/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 two pointers, skip non-alphanumeric\n\n### Counter Questions They'll Ask\n- What if case-sensitive? \u2192 Remove the `toLowerCase` step\n- What if we include spaces? \u2192 Remove the alphanumeric filter\n- What if string is empty? \u2192 Empty string is a palindrome\n- Palindrome for linked list? \u2192 LC 234. Find middle, reverse second half, compare\n- Longest palindromic substring? \u2192 LC 5. Expand around center, O(n\u00b2) or Manacher's O(n)\n\n### Edge Cases\n- Empty string \u2192 `true`\n- Single character \u2192 `true`\n- All spaces/punctuation \u2192 effectively empty \u2192 `true`\n- All same alphanumeric characters \u2192 `true`\n- Odd vs even length \u2192 two-pointer handles both\n\n### Follow-ups on Your Own Solution\n- Did you create a cleaned string (O(n) space) or use two pointers in-place (O(1) space)?\n- How do you handle non-ASCII alphanumeric? \u2192 `Character.isLetterOrDigit()` handles Unicode\n- What's the time complexity of `Character.isLetterOrDigit()`? \u2192 O(1)\n\n### The Real Trap Question\n*\"Check if any permutation of the string is a palindrome.\"*\n\u2192 Count character frequencies. At most one character can have odd frequency. O(n) time O(1) space for lowercase ASCII.\n\n---"
+  },
+  {
+    "id": 11,
+    "name": "Two Sum II (Input Array is Sorted)",
+    "topic": "Two Pointers",
+    "link": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 two pointers\n\n### Counter Questions They'll Ask\n- Why can't we use HashMap here? \u2192 We can, but wastes the sorted property; two pointers is O(1) space\n- What if no solution exists? \u2192 Problem guarantees one, but in general return [-1,-1]\n- What if duplicates exist? \u2192 Two pointers still works, just might skip some pairs\n- Find all pairs that sum to target? \u2192 Don't stop at first match, continue both pointers\n- What if input is not sorted? \u2192 Sort first O(n log n) or use HashMap O(n)\n\n### Edge Cases\n- Array of length 2 \u2192 only one possible pair\n- Target is sum of first and last elements \u2192 valid\n- Same element twice e.g. `[3,3]` target=6 \u2192 valid, both pointers move inward to each other\n- Very large numbers \u2192 check for overflow when computing sum\n\n### Follow-ups on Your Own Solution\n- Binary search variant: for each element, binary search for complement \u2192 O(n log n)\n- Why does two-pointer work? Prove correctness \u2014 if sum too small, move left pointer right; if too large, move right pointer left\n- 1-indexed vs 0-indexed output \u2014 don't forget the problem is 1-indexed\n\n### The Real Trap Question\n*\"Find all triplets in a sorted array that sum to zero.\"* \u2192 LC 15. Fix one element, two-pointer for the rest. Skip duplicates carefully.\n\n---"
+  },
+  {
+    "id": 12,
+    "name": "3Sum",
+    "topic": "Two Pointers",
+    "link": "https://leetcode.com/problems/3sum/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n\u00b2) \u2014 sort + fix one element + two pointers. O(n) space for output.\n\n### Counter Questions They'll Ask\n- How do you avoid duplicate triplets? \u2192 Sort first, skip duplicates at outer loop and both inner pointers\n- Can you do better than O(n\u00b2)? \u2192 No known general solution better than O(n\u00b2) for 3Sum\n- What if you need 4Sum? \u2192 LC 18. Add another outer loop \u2192 O(n\u00b3) or O(n\u00b2) with HashMap\n- K-Sum in general? \u2192 Recursive reduction to 2Sum, O(n^(k-1))\n- What if duplicates are allowed in output? \u2192 Don't skip duplicates\n\n### Edge Cases\n- Array length < 3 \u2192 return empty\n- All zeros \u2192 `[0,0,0]` is the only triplet\n- All same element (non-zero) \u2192 no valid triplet\n- Two same + one different \u2192 might form triplet\n- Sorted vs unsorted input \u2014 your solution sorts regardless\n\n### Follow-ups on Your Own Solution\n- Walk through duplicate skipping logic \u2014 most bugs happen here\n- What if array has many duplicates? \u2192 Your skip logic is crucial for correctness\n- Time complexity proof: O(n log n) sort + O(n\u00b2) two-pointer = O(n\u00b2)\n\n### The Real Trap Question\n*\"3Sum Closest \u2014 find triplet whose sum is closest to target.\"* \u2192 LC 16. Same approach, track minimum absolute difference instead of exact match.\n\n---"
+  },
+  {
+    "id": 13,
+    "name": "Container With Most Water",
+    "topic": "Two Pointers",
+    "link": "https://leetcode.com/problems/container-with-most-water/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 two pointers, always move the shorter side\n\n### Counter Questions They'll Ask\n- Why move the shorter side, not the taller? \u2192 Moving taller can only decrease or maintain width, can't increase area (bounded by shorter). Moving shorter gives a chance at taller container.\n- Can you do O(n log n)? \u2192 Unnecessary, but divide & conquer possible\n- What's the brute force? \u2192 O(n\u00b2), check all pairs\n- Trapping Rain Water difference? \u2192 LC 42 \u2014 water trapped between bars (not just two endpoints)\n- What if heights can be negative? \u2192 Doesn't make sense physically, but clarify constraint\n\n### Edge Cases\n- Array of length 2 \u2192 only one container possible\n- All same heights \u2192 any pair gives same result, answer = height * (n-1)\n- Monotonically increasing \u2192 best container is first and last\n- One very tall bar in middle \u2192 two pointers will explore it\n- Zeros in array \u2192 container with zero height has zero water\n\n### Follow-ups on Your Own Solution\n- Prove why two-pointer gives optimal: by contradiction \u2014 if optimal pair is (i,j), shorter side pointer would have moved toward it\n- What if you need the indices, not just max area? \u2192 Track l and r at max update\n- What if multiple containers have same max area? \u2192 Return any\n\n### The Real Trap Question\n*\"Trapping Rain Water\"* \u2192 LC 42. Completely different: each bar can trap water based on min of max-left and max-right. Two-pointer or prefix/suffix max arrays. O(n) time O(1) space.\n\n---"
+  },
+  {
+    "id": 14,
+    "name": "Trapping Rain Water",
+    "topic": "Two Pointers",
+    "link": "https://leetcode.com/problems/trapping-rain-water/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 two pointers tracking maxLeft and maxRight\n\n### Counter Questions They'll Ask\n- What's the brute force? \u2192 For each bar, scan left and right for max \u2192 O(n\u00b2)\n- O(n) time O(n) space approach? \u2192 Prefix max and suffix max arrays, then min of both minus height\n- Can two-pointer do it in O(1) space? \u2192 Yes, process from side with smaller max first\n- 2D version of trapping rain water? \u2192 LC 407. Min-heap (priority queue) BFS from boundary inward\n- What if heights are floats? \u2192 Same logic, just floating point math\n\n### Edge Cases\n- Array length < 3 \u2192 no water trapped, return 0\n- Monotonically increasing or decreasing \u2192 no water trapped\n- All same height \u2192 no water trapped\n- Single peak \u2192 water on both sides of peak\n- Valley between two equal tall bars \u2192 height * width water\n\n### Follow-ups on Your Own Solution\n- Three approaches: brute force O(n\u00b2), prefix/suffix O(n) space, two-pointer O(1) space \u2014 know all three\n- Why does two-pointer work? \u2192 The side with smaller max is the limiting factor\n- What does `water += maxLeft - height[l]` represent geometrically?\n\n### The Real Trap Question\n*\"What if the array represents a 3D elevation map and you need total volume of water?\"* \u2192 LC 407. BFS with min-heap from boundary. Completely different algorithm.\n\n---\n\n# CATEGORY 3: SLIDING WINDOW\n\n---"
+  },
+  {
+    "id": 15,
+    "name": "Best Time to Buy and Sell Stock",
+    "topic": "Sliding Window",
+    "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 track min price so far, max profit so far\n\n### Counter Questions They'll Ask\n- What if you can buy and sell multiple times? \u2192 LC 122. Greedy: sum all positive differences\n- At most k transactions? \u2192 LC 188. DP O(nk)\n- With cooldown? \u2192 LC 309. DP with states\n- With transaction fee? \u2192 LC 714. DP or greedy\n- Short selling allowed (sell before buy)? \u2192 Changes problem completely\n\n### Edge Cases\n- Array length 1 \u2192 no transaction possible, return 0\n- Monotonically decreasing \u2192 best profit is 0 (don't trade)\n- All same prices \u2192 profit 0\n- Buy on last day \u2192 can't sell after, so not valid\n- Two equal max values \u2192 still just one answer\n\n### Follow-ups on Your Own Solution\n- This is a disguised sliding window / Kadane's variant \u2014 can you frame it as max subarray?\n- Did you initialize minPrice = prices[0] or Integer.MAX_VALUE?\n- What if prices can be 0 or negative? \u2192 Logic still holds\n\n### The Real Trap Question\n*\"At most 2 transactions.\"* \u2192 LC 123. DP with 4 states: buy1, sell1, buy2, sell2. Most candidates fail this extension.\n\n---"
+  },
+  {
+    "id": 16,
+    "name": "Longest Substring Without Repeating Characters",
+    "topic": "Sliding Window",
+    "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(min(m,n)) space \u2014 sliding window with HashMap\n\n### Counter Questions They'll Ask\n- What if you're allowed at most k repeating characters? \u2192 LC 395 variant. Expand window, shrink when violations > k\n- What if you need the actual substring, not just length? \u2192 Track start and end indices at max\n- What if input is a stream? \u2192 Sliding window still applies, evict old characters\n- O(1) space variant? \u2192 Only if charset is bounded (e.g., ASCII 128), use int[128]\n- What if Unicode? \u2192 HashMap necessary\n\n### Edge Cases\n- Empty string \u2192 return 0\n- Single character \u2192 return 1\n- All same characters \u2192 return 1\n- All unique characters \u2192 return n\n- String with spaces \u2192 spaces are valid characters\n\n### Follow-ups on Your Own Solution\n- HashMap<char, index> vs HashSet \u2014 HashMap allows O(1) jump of left pointer vs O(k) for HashSet\n- Did you store index+1 in map to simplify left pointer update?\n- What's the charset assumption? ASCII 128, Extended 256, Unicode?\n\n### The Real Trap Question\n*\"Longest substring with at most 2 distinct characters.\"* \u2192 LC 159. Same sliding window, shrink when distinct count > 2. Generalizes to k distinct (LC 340).\n\n---"
+  },
+  {
+    "id": 17,
+    "name": "Longest Repeating Character Replacement",
+    "topic": "Sliding Window",
+    "link": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 sliding window, track max frequency in window\n\n### Counter Questions They'll Ask\n- Why is `window_size - maxFreq > k` the shrink condition? \u2192 We need to replace all non-max-freq characters; if replacements needed exceed k, shrink\n- Does maxFreq ever need to decrease when window shrinks? \u2192 No! This is the key insight \u2014 we only care about ever-increasing window sizes\n- What if k = 0? \u2192 Longest run of same character\n- What if k >= n? \u2192 Can replace all, answer is n\n- Lowercase only or any character? \u2192 int[26] vs int[128]\n\n### Edge Cases\n- k = 0 \u2192 longest run of identical characters\n- All same characters \u2192 return n regardless of k\n- k >= string length \u2192 return string length\n- Two character string \u2192 depends on k\n- Empty string \u2192 return 0\n\n### Follow-ups on Your Own Solution\n- Why don't we need to decrement maxFreq? Prove the window never shrinks below the best valid size found\n- What if we need the actual substring? \u2192 Track window start at each valid point\n- Extend to: any character replacement (not just one character to repeat) \u2192 same logic\n\n### The Real Trap Question\n*\"Minimum number of operations to make all characters in string the same.\"* \u2192 Flip the problem: answer is `n - maxFreq` of most frequent character. O(n) trivial.\n\n---"
+  },
+  {
+    "id": 18,
+    "name": "Permutation in String",
+    "topic": "Sliding Window",
+    "link": "https://leetcode.com/problems/permutation-in-string/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 fixed-size sliding window with int[26]\n\n### Counter Questions They'll Ask\n- Why is the window fixed size? \u2192 Permutation must have same length as s1\n- How do you compare two int[26] arrays efficiently? \u2192 Arrays.equals() in Java \u2014 O(26) = O(1)\n- What if you need all starting indices? \u2192 Don't stop at first match\n- What if s1 is longer than s2? \u2192 Immediately false\n- What if character set is not lowercase letters? \u2192 Expand array or use HashMap\n\n### Edge Cases\n- s1 longer than s2 \u2192 `false`\n- s1 equals s2 \u2192 `true`\n- s1 length 1 \u2192 check if any character in s2 matches\n- All same characters in s1 \u2192 check for run of that character in s2\n- Empty strings \u2192 clarify (usually `true` if s1 empty)\n\n### Follow-ups on Your Own Solution\n- Optimize: instead of comparing full arrays each slide, maintain a count of matches\n- Use a `matches` counter: increment when frequency matches, decrement when it doesn't\n- Time complexity: O(26 * n) naive comparison vs O(n) with match counter\n\n### The Real Trap Question\n*\"Find all anagram starting positions in a string.\"* \u2192 LC 438. Exact same algorithm, collect all valid window start indices.\n\n---"
+  },
+  {
+    "id": 19,
+    "name": "Minimum Window Substring",
+    "topic": "Sliding Window",
+    "link": "https://leetcode.com/problems/minimum-window-substring/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n + m) time \u2014 variable sliding window with need/formed counters\n\n### Counter Questions They'll Ask\n- What if t has duplicate characters? \u2192 Must have at least that many in window \u2014 track counts carefully\n- What if t is longer than s? \u2192 Immediately return \"\"\n- What if multiple minimum windows exist? \u2192 Return first found (leftmost)\n- What if characters are Unicode? \u2192 HashMap instead of int[128]\n- Can you do better than O(n)? \u2192 No, must read every character at least once\n\n### Edge Cases\n- t longer than s \u2192 return \"\"\n- t has characters not in s \u2192 return \"\"\n- s equals t \u2192 return s\n- t has duplicate chars e.g. \"AA\" \u2192 window must have at least 2 A's\n- Single character t \u2192 find first occurrence in s\n\n### Follow-ups on Your Own Solution\n- The `need` and `formed` counter trick \u2014 explain it clearly\n- Why shrink from left? \u2192 Minimize window while maintaining all required characters\n- What's the meaning of `formed == required`? \u2192 All unique characters of t satisfied with correct frequency\n\n### The Real Trap Question\n*\"What if you need the minimum window that contains all characters of t in order (subsequence, not anagram)?\"* \u2192 Different problem entirely \u2014 two pointer / greedy on subsequence matching.\n\n---"
+  },
+  {
+    "id": 20,
+    "name": "Sliding Window Maximum",
+    "topic": "Sliding Window",
+    "link": "https://leetcode.com/problems/sliding-window-maximum/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(k) space \u2014 monotonic decreasing deque\n\n### Counter Questions They'll Ask\n- Why use a deque? \u2192 Need to remove from both front (old elements outside window) and back (smaller elements useless)\n- What's the invariant of the deque? \u2192 Contains indices of elements in decreasing order of value\n- What if k = 1? \u2192 Output is the array itself\n- What if k = n? \u2192 Output is the single maximum of entire array\n- What's the brute force? \u2192 O(nk) \u2014 max of each window\n- Sliding Window Minimum? \u2192 Monotonic increasing deque, same idea\n\n### Edge Cases\n- k = 1 \u2192 each element is its own max\n- k = n \u2192 single answer\n- All same elements \u2192 every window max is the same value\n- Monotonically increasing array \u2192 window max is always last element\n- Monotonically decreasing array \u2192 window max is always first element\n\n### Follow-ups on Your Own Solution\n- Store indices in deque, not values \u2014 needed for expiry check `deque.front() < i - k + 1`\n- Why remove from back when current > deque.back()? \u2192 They can never be the maximum as long as current is in window\n- Prove O(n): each element pushed and popped at most once\n\n### The Real Trap Question\n*\"Find the sum of (max - min) for every subarray of size k.\"* \u2192 Run both max deque and min deque simultaneously. O(n) with two monotonic deques.\n\n---\n\n# CATEGORY 4: STACK\n\n---"
+  },
+  {
+    "id": 21,
+    "name": "Valid Parentheses",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/valid-parentheses/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 stack\n\n### Counter Questions They'll Ask\n- What if string has characters other than brackets? \u2192 Ignore or clarify \u2014 usually only brackets\n- What if you have more than 3 types of brackets? \u2192 HashMap for open\u2192close mapping, same stack logic\n- Can you do O(1) space? \u2192 Only if single bracket type (counter). Multiple types require stack.\n- What about nested comments in code e.g. `/* // */`? \u2192 Extended version of this problem\n- Minimum number of removals to make valid? \u2192 LC 1249. Stack tracking indices\n\n### Edge Cases\n- Empty string \u2192 `true`\n- Single character \u2192 `false`\n- Odd length \u2192 immediately `false`\n- Only opening brackets \u2192 stack not empty at end \u2192 `false`\n- Only closing brackets \u2192 stack underflow \u2192 `false`\n\n### Follow-ups on Your Own Solution\n- Did you check `if stack empty` before popping? Prevents runtime error\n- Early termination on odd length?\n- HashMap for bracket matching vs if-else chain \u2014 HashMap is cleaner for extension\n\n### The Real Trap Question\n*\"Generate all valid parentheses combinations of n pairs.\"* \u2192 LC 22. Backtracking: add open if open < n, add close if close < open. Classic recursion problem.\n\n---"
+  },
+  {
+    "id": 22,
+    "name": "Min Stack",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/min-stack/",
+    "diff": "medium",
+    "article": "**Optimal:** O(1) all operations \u2014 auxiliary stack storing min at each state\n\n### Counter Questions They'll Ask\n- Why store min per element vs one global min? \u2192 Pop might remove the current minimum; per-element tracking handles this\n- Can you do it with O(1) extra space total? \u2192 Yes: encode delta from current min in the main stack (tricky with integer overflow)\n- What if you need max stack too? \u2192 Same idea, second auxiliary stack for max\n- What about a median stack? \u2192 Much harder: two heaps (one max-heap, one min-heap)\n- Thread-safe min stack? \u2192 Synchronize push/pop/getMin\n\n### Edge Cases\n- Pop all elements and push new ones \u2192 min must reset correctly\n- Multiple elements with same minimum \u2192 min stack must retain min until all copies popped\n- Single element \u2192 min is that element\n- Push then pop then push \u2192 min updates correctly\n\n### Follow-ups on Your Own Solution\n- Optimization: only push to min stack when new value \u2264 current min (saves space, pop logic changes)\n- O(1) space trick: store `2*x - prevMin` for values less than current min; decode on pop\n- What happens with integer overflow in the O(1) space trick? \u2192 Use long\n\n### The Real Trap Question\n*\"Design a stack that supports O(1) push, pop, and getMedian.\"* \u2192 Two heaps: max-heap for lower half, min-heap for upper half. Rebalance on push/pop. Much harder.\n\n---"
+  },
+  {
+    "id": 23,
+    "name": "Evaluate Reverse Polish Notation",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 stack\n\n### Counter Questions They'll Ask\n- What operators need to be supported? \u2192 +, -, *, / (integer division toward zero)\n- What about integer division truncation direction? \u2192 Java truncates toward zero; Python floor division differs \u2014 important!\n- How to handle multi-digit numbers? \u2192 They come as single tokens (split by space)\n- What about unary minus e.g. `-3`? \u2192 It's a number token, not an operator\n- Extension to infix evaluation? \u2192 Shunting-yard algorithm to convert infix to RPN first\n\n### Edge Cases\n- Single number token \u2192 return that number\n- Division truncation: `-3/2` should be `-1` not `-2` (truncate toward zero)\n- Large numbers \u2192 potential overflow, use long\n- Division by zero \u2192 problem guarantees valid input, but worth mentioning\n- Negative numbers as tokens vs subtraction operator\n\n### Follow-ups on Your Own Solution\n- How do you distinguish number token from operator? \u2192 Try parsing as integer, catch exception (or check if token is in operator set)\n- Order of operands matters for subtraction and division: `a b -` = `a - b`, pop b then a\n- Can you extend to support power operator? \u2192 Add case for `^`\n\n### The Real Trap Question\n*\"Evaluate a standard infix expression with parentheses and operator precedence.\"* \u2192 Two stacks (operands + operators) or convert to RPN via Shunting-Yard, then evaluate. Much more complex.\n\n---"
+  },
+  {
+    "id": 24,
+    "name": "Generate Parentheses",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/generate-parentheses/",
+    "diff": "medium",
+    "article": "**Optimal:** O(4^n / \u221an) \u2014 backtracking (Catalan number of valid combos)\n\n### Counter Questions They'll Ask\n- How do you know when to add open vs close bracket? \u2192 Open if openCount < n; Close if closeCount < openCount\n- What's the time complexity? \u2192 O(4^n / \u221an) \u2014 nth Catalan number times n for string building\n- Can you generate them iteratively? \u2192 Yes but complex; recursion is natural\n- What if you need to count valid parentheses without generating? \u2192 Catalan number formula: C(n) = C(2n,n)/(n+1)\n- What if multiple bracket types? \u2192 Significantly harder, exponential branching\n\n### Edge Cases\n- n = 0 \u2192 return empty list or `[\"\"]` depending on definition\n- n = 1 \u2192 `[\"()\"]`\n- n = 2 \u2192 `[\"(())\", \"()()\"]`\n- Large n \u2192 exponential output, memory concern\n\n### Follow-ups on Your Own Solution\n- Why is this backtracking and not DP? \u2192 We're building valid strings incrementally\n- DP approach: build from smaller valid strings \u2014 but harder to implement cleanly\n- Passing `open` and `close` counts vs passing `remaining_open` and `remaining_close` \u2014 same thing\n\n### The Real Trap Question\n*\"Count the number of valid parentheses expressions of length 2n.\"* \u2192 Catalan number: C(n) = (2n choose n) / (n+1). Pure math. No code needed.\n\n---"
+  },
+  {
+    "id": 25,
+    "name": "Daily Temperatures",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/daily-temperatures/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 monotonic decreasing stack (stores indices)\n\n### Counter Questions They'll Ask\n- What's stored in the stack \u2014 values or indices? \u2192 Indices! You need them to compute days difference\n- What if no warmer day exists? \u2192 Output 0 for that index (stack never pops it, result defaults to 0)\n- Can you do O(1) space? \u2192 Not generally possible \u2014 worst case stack stores all n elements\n- Next Greater Element? \u2192 LC 496. Same monotonic stack pattern\n- Previous Smaller Element? \u2192 Monotonic increasing stack, iterate forward\n\n### Edge Cases\n- All increasing temperatures \u2192 each day answered immediately by next day\n- All decreasing temperatures \u2192 all outputs are 0\n- All same temperatures \u2192 all outputs are 0\n- Array length 1 \u2192 output `[0]`\n- Last element \u2192 always 0\n\n### Follow-ups on Your Own Solution\n- Monotonic stack pattern: recognize it \u2014 whenever you see \"next greater/smaller element\", think monotonic stack\n- Time complexity proof: each element pushed once and popped once \u2192 O(n)\n- How does this differ from a regular stack problem? \u2192 The stack maintains a specific invariant (monotonically decreasing here)\n\n### The Real Trap Question\n*\"Find the sum of subarray minimums.\"* \u2192 LC 907. Monotonic stack to find left and right boundaries for each element as minimum. O(n) with careful modular arithmetic.\n\n---"
+  },
+  {
+    "id": 26,
+    "name": "Car Fleet",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/car-fleet/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log n) \u2014 sort by position descending, compute arrival times, use stack\n\n### Counter Questions They'll Ask\n- What's a fleet? \u2192 Cars that arrive at target at same time or a faster car catches a slower one\n- Why sort descending by position? \u2192 Process cars closest to target first\n- Why use a stack? \u2192 Check if current car arrives before or at same time as car ahead\n- What if two cars have same position? \u2192 Problem says positions are distinct\n- What if a car's speed would overshoot the target? \u2192 Doesn't matter, it stops at target\n\n### Edge Cases\n- Single car \u2192 1 fleet\n- All cars same speed \u2192 n fleets (they never merge)\n- All cars same arrival time \u2192 1 fleet\n- Car at target \u2192 0 distance, arrives immediately\n- Car behind slower car but faster \u2192 catches up, becomes same fleet\n\n### Follow-ups on Your Own Solution\n- Stack isn't strictly necessary \u2014 you can just count how many times a new time exceeds the top\n- Time = (target - position) / speed \u2014 using float, be aware of precision\n- What if you need to know which cars are in each fleet? \u2192 Track car IDs\n\n### The Real Trap Question\n*\"How many fleets arrive at a second checkpoint, then a third?\"* \u2192 Rerun the same algorithm from the first checkpoint, using arrival-order as new \"positions.\"\n\n---"
+  },
+  {
+    "id": 27,
+    "name": "Largest Rectangle in Histogram",
+    "topic": "Stack",
+    "link": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 monotonic increasing stack\n\n### Counter Questions They'll Ask\n- What's the brute force? \u2192 For each bar as minimum, find extent \u2192 O(n\u00b2)\n- What's stored in the stack? \u2192 Indices (and optionally heights)\n- When do you pop? \u2192 When current height < stack top height (current bar breaks the rectangle)\n- What do you push with a reduced height trick? \u2192 When popping, the new bar's position can extend back to the popped bar's index\n- Maximal Rectangle in a Matrix? \u2192 LC 85. Apply histogram solution row by row, update heights\n\n### Edge Cases\n- Single bar \u2192 area = height\n- All same height \u2192 area = height * n\n- Monotonically increasing \u2192 last bar triggers all pops\n- Monotonically decreasing \u2192 each bar is its own answer\n- Zero height bars \u2192 they break rectangles, area 0\n\n### Follow-ups on Your Own Solution\n- Append 0 at the end to flush the stack \u2014 clean trick to avoid post-loop processing\n- The index stored when popping with extension: `width = i - stack.peek() - 1` (or `i` if stack empty)\n- Prove correctness: each bar is the minimum of the largest rectangle containing it\n\n### The Real Trap Question\n*\"Maximal Rectangle in a binary matrix.\"* \u2192 LC 85. Convert each row to histogram heights (0 resets to 0, 1 adds 1), apply LC 84 per row. O(m*n).\n\n---\n\n# CATEGORY 5: BINARY SEARCH\n\n---"
+  },
+  {
+    "id": 28,
+    "name": "Binary Search",
+    "topic": "Binary Search",
+    "link": "https://leetcode.com/problems/binary-search/",
+    "diff": "medium",
+    "article": "**Optimal:** O(log n) time, O(1) space\n\n### Counter Questions They'll Ask\n- What's the off-by-one for the boundary condition? \u2192 `left <= right` vs `left < right` \u2014 know when to use each\n- How do you compute mid without overflow? \u2192 `left + (right - left) / 2` not `(left + right) / 2`\n- What if duplicates? \u2192 Problem guarantees distinct, but ask: first/last occurrence?\n- Recursive vs iterative? \u2192 Iterative preferred (no stack overhead)\n- What if array is not sorted? \u2192 Must sort first, but then log n search amortizes differently\n\n### Edge Cases\n- Empty array \u2192 return -1\n- Single element equals target \u2192 return 0\n- Single element not target \u2192 return -1\n- Target smaller than all elements \u2192 return -1\n- Target larger than all elements \u2192 return -1\n- Target at leftmost or rightmost position\n\n### Follow-ups on Your Own Solution\n- Can you implement lower_bound (first position \u2265 target)?\n- Can you implement upper_bound (first position > target)?\n- What does `left` converge to when element not found? \u2192 The insertion point\n\n### The Real Trap Question\n*\"Binary search on an infinite sorted array.\"* \u2192 Exponential search: double the right boundary (1, 2, 4, 8...) until arr[right] >= target, then binary search in that range.\n\n---"
+  },
+  {
+    "id": 29,
+    "name": "Search a 2D Matrix",
+    "topic": "Binary Search",
+    "link": "https://leetcode.com/problems/search-a-2d-matrix/",
+    "diff": "medium",
+    "article": "**Optimal:** O(log(m*n)) \u2014 treat as single sorted array, map index to row/col\n\n### Counter Questions They'll Ask\n- Can you just binary search each row? \u2192 O(m log n) \u2014 worse than treating as 1D array\n- What if matrix is sorted in zigzag (not row-by-row)? \u2192 Start from top-right, O(m+n)\n- How do you map 1D index to 2D? \u2192 `row = mid / n`, `col = mid % n`\n- What if matrix has duplicate values? \u2192 Same algorithm, but may find any occurrence\n- What if matrix rows are sorted but not continuous across rows? \u2192 Top-right corner approach O(m+n)\n\n### Edge Cases\n- Empty matrix or empty row \u2192 `false`\n- Single cell matrix \u2192 direct comparison\n- Target smaller than matrix[0][0] \u2192 `false`\n- Target larger than matrix[m-1][n-1] \u2192 `false`\n- Target at corners or center\n\n### Follow-ups on Your Own Solution\n- The `mid / n` and `mid % n` mapping \u2014 can you derive it from scratch quickly?\n- What if matrix is not strictly sorted left-to-right, top-to-bottom? \u2192 LC 240, top-right approach\n- 3D matrix? \u2192 Same idea, map 1D index to 3D coordinates\n\n### The Real Trap Question\n*\"Search in a matrix where each row and column is sorted independently.\"* \u2192 LC 240. Start top-right: if target < current, move left; if target > current, move down. O(m+n).\n\n---"
+  },
+  {
+    "id": 30,
+    "name": "Koko Eating Bananas",
+    "topic": "Binary Search",
+    "link": "https://leetcode.com/problems/koko-eating-bananas/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n log m) \u2014 binary search on answer (eating speed)\n\n### Counter Questions They'll Ask\n- What are you binary searching on? \u2192 The eating speed k, not the array\n- What's the search space? \u2192 [1, max(piles)]\n- How do you compute hours needed for a given k? \u2192 `sum(ceil(pile/k))` for each pile\n- Why is this binary search? \u2192 The feasibility function is monotone: if k works, k+1 also works\n- What if h < n (fewer hours than piles)? \u2192 Impossible, return -1 or problem guarantees valid\n\n### Edge Cases\n- h equals number of piles \u2192 must eat at least max(piles) per hour\n- Single pile \u2192 speed = ceil(pile / h)\n- All piles size 1 \u2192 any speed \u2265 1 works, return 1\n- Very large pile values \u2192 use long for hours calculation\n- h very large \u2192 speed can be 1\n\n### Follow-ups on Your Own Solution\n- Binary search on the answer space pattern \u2014 recognize it. Key condition: \"minimize k such that f(k) \u2264 h\"\n- Why upper bound is max(piles) not sum(piles)? \u2192 Can finish all in one hour at max pile speed\n- Ceiling division: `(pile + k - 1) / k` integer trick vs `Math.ceil((double)pile/k)`\n\n### The Real Trap Question\n*\"Minimum days to make m bouquets.\"* \u2192 LC 1482. Same binary search on answer pattern. `f(days)` = number of bouquets makeable. Recognize the pattern, not just this problem.\n\n---"
+  },
+  {
+    "id": 31,
+    "name": "Find Minimum in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+    "diff": "medium",
+    "article": "**Optimal:** O(log n) \u2014 binary search, compare mid with right boundary\n\n### Counter Questions They'll Ask\n- How do you know which half has the minimum? \u2192 If `nums[mid] > nums[right]`, minimum is in right half; else left half (including mid)\n- What if array is not rotated? \u2192 Algorithm still works, minimum is at index 0\n- What if duplicates? \u2192 LC 154. Worst case O(n) when all duplicates\n- How many times was it rotated? \u2192 Answer is the index of the minimum element\n- What if you compare with left instead of right? \u2192 Trickier boundary conditions\n\n### Edge Cases\n- Array not rotated (already sorted) \u2192 minimum at index 0\n- Array of length 1 \u2192 return nums[0]\n- Rotated by n (full rotation) \u2192 same as not rotated\n- Rotated by 1 \u2192 minimum is last element\n- Two elements \u2192 smaller of the two\n\n### Follow-ups on Your Own Solution\n- Why compare `nums[mid]` with `nums[right]` specifically (not left)? \u2192 Handles unrotated case cleanly\n- What's the loop invariant? \u2192 Minimum is always within [left, right]\n- Can you find the rotation count from this? \u2192 Yes, return the index of minimum\n\n### The Real Trap Question\n*\"Find minimum in a rotated sorted array with duplicates.\"* \u2192 LC 154. When `nums[mid] == nums[right]`, can't determine which half \u2014 must `right--` and linear scan worst case O(n).\n\n---"
+  },
+  {
+    "id": 32,
+    "name": "Search in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "link": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "diff": "hard",
+    "article": "**Optimal:** O(log n) \u2014 binary search, determine which half is sorted\n\n### Counter Questions They'll Ask\n- How do you know which half is sorted? \u2192 If `nums[left] <= nums[mid]`, left half is sorted; else right half is sorted\n- How do you know if target is in the sorted half? \u2192 Check if target is within the sorted half's range\n- What if duplicates? \u2192 LC 81. Worst case O(n), must handle `nums[left] == nums[mid]`\n- What if you rotate again? \u2192 Same algorithm handles any rotation\n- How is this different from finding minimum first then binary search? \u2192 Two binary searches vs one \u2014 both O(log n) but one-pass is cleaner\n\n### Edge Cases\n- Not rotated \u2192 degenerates to normal binary search\n- Target at rotation point \u2192 algorithm handles it\n- Target not in array \u2192 return -1\n- Single element \u2192 direct comparison\n- Target equals nums[mid] \u2192 return mid immediately\n\n### Follow-ups on Your Own Solution\n- The two conditions: \"is left half sorted?\" AND \"is target in sorted half?\" \u2014 both must be checked\n- Edge case: `nums[left] <= nums[mid]` uses `<=` for when left == mid (2-element array)\n- Can you write it without determining sorted half? \u2192 Harder, not recommended\n\n### The Real Trap Question\n*\"Given a sorted array rotated at unknown pivot, find the pivot index in O(log n).\"* \u2192 Same as finding minimum \u2014 pivot index IS the index of the minimum element.\n\n---"
+  },
+  {
+    "id": 33,
+    "name": "Time Based Key-Value Store",
+    "topic": "Binary Search",
+    "link": "https://leetcode.com/problems/time-based-key-value-store/",
+    "diff": "medium",
+    "article": "**Optimal:** O(log n) per get \u2014 HashMap<key, List<[timestamp, value]>>, binary search on timestamps\n\n### Counter Questions They'll Ask\n- Why is binary search applicable here? \u2192 Timestamps are strictly increasing per key (problem guarantee)\n- What if no value exists for timestamp \u2264 given? \u2192 Return \"\"\n- What if two sets have same key same timestamp? \u2192 Problem says timestamps are unique and increasing\n- How would you handle this without the increasing timestamp guarantee? \u2192 Sort on get, or use TreeMap\n- TreeMap alternative? \u2192 `TreeMap.floorEntry(timestamp)` \u2014 cleaner but same complexity\n\n### Edge Cases\n- Get before any set for a key \u2192 return \"\"\n- Get exact timestamp \u2192 return that value\n- Get timestamp between two sets \u2192 return earlier value\n- Single value per key \u2192 binary search returns it or \"\"\n- Very large timestamps \u2192 no overflow issue with long\n\n### Follow-ups on Your Own Solution\n- TreeMap approach: `map.get(key).floorEntry(timestamp).getValue()` \u2014 cleaner API, same O(log n)\n- Binary search for floor value: find rightmost position where `timestamps[mid] <= t`\n- What if you need to support delete? \u2192 Much more complex; soft deletes or TreeMap\n\n### The Real Trap Question\n*\"Design a versioned key-value store supporting snapshots.\"* \u2192 LC 1146. HashMap<key, TreeMap<version, value>>. Same binary search on versions concept.\n\n---\n\n# CATEGORY 6: LINKED LIST\n\n---"
+  },
+  {
+    "id": 34,
+    "name": "Reverse Linked List",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/reverse-linked-list/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 iterative three-pointer\n\n### Counter Questions They'll Ask\n- Recursive vs iterative? \u2192 Both O(n), recursive is O(n) space. Iterative preferred in interviews.\n- Reverse a portion of the list (from m to n)? \u2192 LC 92. More pointer manipulation\n- Reverse in groups of k? \u2192 LC 25. Recursive or iterative, harder\n- How do you reverse a doubly linked list? \u2192 Swap next and prev for each node\n- What if you can't modify nodes? \u2192 Build a new reversed list\n\n### Edge Cases\n- Empty list \u2192 return null\n- Single node \u2192 return same node\n- Two nodes \u2192 swap\n- Already reversed (monotonically decreasing values) \u2192 still works, values don't matter\n- Circular linked list \u2192 infinite loop \u2014 must handle or assume non-circular\n\n### Follow-ups on Your Own Solution\n- Walk through the three pointers: `prev = null`, `curr = head`, `next = curr.next`\n- Can you do it recursively? \u2192 Base case: 1 node. Recursive: reverse rest, point tail to current\n- Common bug: forgetting to set `head.next = null` in recursive approach (creates cycle)\n\n### The Real Trap Question\n*\"Reverse nodes in k-group.\"* \u2192 LC 25. Reverse groups of k, connect groups. Tricky pointer management and handling remainder group.\n\n---"
+  },
+  {
+    "id": 35,
+    "name": "Merge Two Sorted Lists",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "diff": "medium",
+    "article": "**Optimal:** O(m+n) time, O(1) space \u2014 dummy head, iterative merge\n\n### Counter Questions They'll Ask\n- Recursive vs iterative? \u2192 Both valid, iterative is O(1) space\n- Merge k sorted lists? \u2192 LC 23. Min-heap O(n log k) or divide-and-conquer O(n log k)\n- What if lists have duplicates? \u2192 Merge handles correctly, duplicates preserved\n- Sort a linked list? \u2192 LC 148. Merge sort, O(n log n) time O(log n) space (recursive stack)\n- What if lists are unsorted? \u2192 Must sort first\n\n### Edge Cases\n- Both lists empty \u2192 return null\n- One list empty \u2192 return the other\n- Lists of different lengths \u2192 remainder of longer list appended\n- All elements of one list smaller than the other \u2192 one list appended to other entirely\n\n### Follow-ups on Your Own Solution\n- Dummy head node trick \u2014 eliminates null checks for head; remember to return `dummy.next`\n- Can you do it without dummy head? \u2192 Yes but more null checks and special-casing\n- What's the space complexity of recursive approach? \u2192 O(m+n) stack space\n\n### The Real Trap Question\n*\"Merge k sorted linked lists.\"* \u2192 LC 23. Use a min-heap of (value, node). Pop min, push next node. O(n log k) total.\n\n---"
+  },
+  {
+    "id": 36,
+    "name": "Reorder List",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/reorder-list/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 find middle, reverse second half, merge\n\n### Counter Questions They'll Ask\n- What are the three steps? \u2192 1) Find middle (slow/fast pointers), 2) Reverse second half, 3) Interleave merge\n- Why find the middle? \u2192 Split into two halves to interleave\n- Can you do it with a stack? \u2192 Yes, O(n) space. Push all nodes, pop from end to interleave\n- Can you use an array? \u2192 Collect nodes in array, then reorder by index. O(n) space\n- What if list has even vs odd length? \u2192 Middle handling differs: odd has true middle, even has two middles\n\n### Edge Cases\n- Empty list \u2192 nothing to do\n- Single node \u2192 nothing to do\n- Two nodes \u2192 nothing to do (already in order)\n- Three nodes \u2192 L0 \u2192 L2 \u2192 L1\n- Even length list \u2192 split evenly\n\n### Follow-ups on Your Own Solution\n- Most bugs occur in the merge step \u2014 walk through it carefully\n- After finding middle, set `mid.next = null` to break the list\n- The merge interleaving: `l1.next = l2; l1 = l1next; l2.next = l1; l2 = l2next`\n\n### The Real Trap Question\n*\"What's the time complexity if you use extra space vs O(1) space?\"* \u2192 Both O(n) time, but O(n) vs O(1) space. Interviewers want the O(1) space solution.\n\n---"
+  },
+  {
+    "id": 37,
+    "name": "Remove Nth Node From End of List",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 two pointers n apart\n\n### Counter Questions They'll Ask\n- How do you find nth from end in one pass? \u2192 Two pointers: advance fast n steps, then move both until fast hits end\n- What if n equals list length (remove head)? \u2192 Use dummy head node to handle uniformly\n- What if n > list length? \u2192 Invalid input, problem guarantees valid n\n- What if list has exactly n nodes? \u2192 Removes the head\n- What if you're allowed two passes? \u2192 First pass: count length. Second pass: remove (length - n + 1)th node.\n\n### Edge Cases\n- n = 1 \u2192 remove last node\n- n = list length \u2192 remove head\n- Single node list \u2192 remove head, return null\n- Two node list, n=1 \u2192 remove tail\n- Two node list, n=2 \u2192 remove head\n\n### Follow-ups on Your Own Solution\n- Dummy head trick: `dummy.next = head`, handle removal of actual head uniformly\n- Off-by-one: advance fast n steps, then move both \u2014 fast should be at last node when slow is at node before target\n- Can you do it recursively? \u2192 Yes, count depth in recursion, delete at depth n\n\n### The Real Trap Question\n*\"Remove all nodes with value equal to target.\"* \u2192 LC 203. Dummy head + iterate. Simple but tests pointer manipulation.\n\n---"
+  },
+  {
+    "id": 38,
+    "name": "Copy List with Random Pointer",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 HashMap<original, copy>\n\n### Counter Questions They'll Ask\n- How do you handle random pointers pointing to nodes not yet created? \u2192 Two-pass: first create all copies, second assign next and random\n- Can you do O(1) space? \u2192 Yes: interleave cloned nodes between original nodes (A\u2192A'\u2192B\u2192B'\u2192C\u2192C'), set randoms, then separate\n- What if random pointer is null? \u2192 Handle null case in assignment\n- What if there are cycles? \u2192 HashMap approach handles naturally; O(1) approach handles too\n- Why not just DFS/recursion with memoization? \u2192 Same as HashMap approach, just recursive\n\n### Edge Cases\n- Empty list \u2192 return null\n- Single node with random pointing to itself \u2192 cloned node's random points to itself\n- All random pointers null \u2192 straightforward copy\n- Random pointer points to head \u2192 correctly mapped through HashMap\n- All nodes' random pointers point to same node \u2192 cloned correctly\n\n### Follow-ups on Your Own Solution\n- O(1) space interleaving trick \u2014 explain all 3 steps clearly\n- HashMap key insight: original node as key, clone as value\n- Time and space for both approaches\n\n### The Real Trap Question\n*\"Deep copy a graph (not just a list).\"* \u2192 LC 133. Same HashMap memoization approach, but with BFS/DFS traversal. Exact same pattern.\n\n---"
+  },
+  {
+    "id": 39,
+    "name": "Add Two Numbers",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/add-two-numbers/",
+    "diff": "medium",
+    "article": "**Optimal:** O(max(m,n)) time, O(max(m,n)) space \u2014 iterate both lists, carry\n\n### Counter Questions They'll Ask\n- What if lists have different lengths? \u2192 Treat missing digits as 0\n- What if there's a carry at the end? \u2192 Add an extra node\n- Numbers stored in reverse order \u2014 why? \u2192 Makes addition easier (least significant digit first)\n- What if stored in forward order? \u2192 LC 445. Reverse both or use stack to simulate\n- What about multiply two numbers? \u2192 Grade school multiplication on linked lists, much harder\n\n### Edge Cases\n- One list is empty \u2192 return the other (though problem usually guarantees non-empty)\n- Single digit each \u2192 may produce two-digit result (carry)\n- `[5] + [5]` \u2192 `[0,1]` (carry produces new node)\n- Different lengths with carry \u2192 `[9,9] + [1]` \u2192 `[0,0,1]`\n- Maximum length lists \u2192 no overflow in result (it's a linked list)\n\n### Follow-ups on Your Own Solution\n- Clean loop condition: `while (l1 != null || l2 != null || carry != 0)`\n- Use 0 when one list exhausted: `int val1 = l1 != null ? l1.val : 0`\n- Dummy head simplifies head creation\n\n### The Real Trap Question\n*\"Add two numbers stored with most significant digit first.\"* \u2192 LC 445. Use stacks to reverse order, or reverse the lists, add, then reverse result. Can't modify lists? \u2192 Stacks.\n\n---"
+  },
+  {
+    "id": 40,
+    "name": "Linked List Cycle",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/linked-list-cycle/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 Floyd's cycle detection (slow/fast pointers)\n\n### Counter Questions They'll Ask\n- Why does fast pointer catch slow? \u2192 Fast moves 2 steps, slow 1. Distance between them decreases by 1 each step in the cycle.\n- Find cycle start, not just detect? \u2192 LC 142. After meeting point: reset one pointer to head, both move 1 step, they meet at cycle start\n- Cycle length? \u2192 After detecting meeting point, keep one pointer still, move other until they meet again, count steps\n- What if fast pointer skips over slow? \u2192 Can't happen \u2014 fast gains exactly 1 per step in cycle, guaranteed to meet\n- Can you use HashSet? \u2192 Yes O(n) space, store visited nodes\n\n### Edge Cases\n- Empty list \u2192 no cycle\n- Single node no next \u2192 no cycle\n- Single node pointing to itself \u2192 cycle\n- Cycle at head \u2192 fast pointer meets slow within first loop iteration\n- Cycle at tail only \u2192 tail.next points to head\n\n### Follow-ups on Your Own Solution\n- Starting both at head vs head and head.next? \u2192 Both at head is cleaner, check `fast != slow` after first move\n- Prove meeting point math for cycle start detection (LC 142) \u2192 distance from head to cycle start = distance from meeting point to cycle start\n- Why O(1) space is preferred \u2192 no extra data structures\n\n### The Real Trap Question\n*\"Find the node where the cycle begins.\"* \u2192 LC 142. After fast/slow meet: reset one to head. Move both one step at a time. They meet at cycle start. Prove it mathematically.\n\n---"
+  },
+  {
+    "id": 41,
+    "name": "Find the Duplicate Number",
+    "topic": "Linked List",
+    "link": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 Floyd's cycle detection on value-as-index graph\n\n### Counter Questions They'll Ask\n- Why Floyd's cycle detection? \u2192 Treat array as linked list where `arr[i]` is the next node; duplicate creates a cycle\n- What if you could modify the array? \u2192 Negate visited index values, O(n) time O(1) space, but modifies array\n- What if you could use extra space? \u2192 HashSet, O(n) space\n- Why can't you sort? \u2192 Problem says don't modify array (or O(n log n) time)\n- What if there are multiple duplicates? \u2192 This approach finds one; for all duplicates, different approach needed\n\n### Edge Cases\n- Duplicate at value 1 \u2192 creates cycle from index 0\n- Only one duplicate \u2192 algorithm finds it\n- Array of length 2 \u2192 `[1,1]`, only possibility\n- Duplicate is the largest value n \u2192 still creates cycle\n\n### Follow-ups on Your Own Solution\n- The index-as-pointer trick: `nums[0] \u2192 nums[nums[0]] \u2192 ...` forms a path with cycle\n- Entry point detection same as LC 142 \u2014 reset one pointer to `nums[0]` (not index 0 itself)\n- Why does the duplicate create a cycle? \u2192 Two indices point to same value \u2192 two nodes with same \"next\"\n\n### The Real Trap Question\n*\"Find all duplicates in an array where 1 \u2264 arr[i] \u2264 n.\"* \u2192 LC 442. Negate value at index `arr[i]-1`. If already negative, it's a duplicate. O(n) time O(1) space, modifies array.\n\n---"
+  },
+  {
+    "id": 42,
+    "name": "LRU Cache",
+    "topic": "Advanced",
+    "link": "https://leetcode.com/problems/lru-cache/",
+    "diff": "hard",
+    "article": "**Optimal:** O(1) get and put \u2014 HashMap + Doubly Linked List\n\n### Counter Questions They'll Ask\n- Why doubly linked list? \u2192 O(1) deletion of any node (need prev pointer)\n- Why not just HashMap? \u2192 No ordering, can't find LRU in O(1)\n- Why not array/list? \u2192 Deletion and insertion in middle is O(n)\n- Can you use Java's LinkedHashMap? \u2192 Yes, but interviewer wants custom implementation\n- LFU Cache? \u2192 LC 460. Much harder: HashMap + per-frequency doubly linked lists\n\n### Edge Cases\n- Capacity 1 \u2192 every put evicts previous\n- Get on non-existent key \u2192 return -1\n- Put on existing key \u2192 update value AND move to MRU position\n- Put when at capacity \u2192 evict LRU, insert new\n- Get makes the element MRU \u2014 must move it in the list\n\n### Follow-ups on Your Own Solution\n- Dummy head and dummy tail nodes \u2014 eliminate null checks in list operations\n- The HashMap maps key \u2192 node (not key \u2192 value) \u2014 node contains both key and value\n- Why store key in node? \u2192 Need key to remove from HashMap when evicting LRU\n\n### The Real Trap Question\n*\"LFU Cache.\"* \u2192 LC 460. Three HashMaps: key\u2192value, key\u2192freq, freq\u2192LinkedHashSet of keys. Plus tracking minFreq. O(1) all operations. One of the hardest cache design problems.\n\n---\n\n# CATEGORY 7: TREES\n\n---"
+  },
+  {
+    "id": 43,
+    "name": "Invert Binary Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/invert-binary-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(h) space \u2014 recursive DFS or iterative BFS\n\n### Counter Questions They'll Ask\n- Recursive vs iterative? \u2192 Both valid. Recursive is 3 lines. Iterative uses queue.\n- What's the space complexity? \u2192 O(h) recursive (call stack), O(w) iterative where w = max width\n- Worst case space? \u2192 O(n) for skewed tree (recursive), O(n) for full tree (BFS queue)\n- Is the original tree modified? \u2192 Yes, in-place inversion\n- What if you can't modify the tree? \u2192 Create new nodes (copy while inverting)\n\n### Edge Cases\n- Empty tree \u2192 return null\n- Single node \u2192 return same node\n- Tree with only left children \u2192 all become right children\n- Already inverted \u2192 produces original (involution)\n- Perfect binary tree \u2192 perfectly inverted\n\n### Follow-ups on Your Own Solution\n- Three-line recursive: swap children, recurse left, recurse right\n- BFS iterative: queue with level-order, swap children of each dequeued node\n- Is there a difference between pre-order and post-order for this? \u2192 Both work; pre-order swaps before recursing, post-order after\n\n### The Real Trap Question\n*\"Check if two trees are mirror images of each other.\"* \u2192 LC 101. Recursive: left.left == right.right AND left.right == right.left. Natural extension of this problem.\n\n---"
+  },
+  {
+    "id": 44,
+    "name": "Maximum Depth of Binary Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(h) space \u2014 recursive DFS\n\n### Counter Questions They'll Ask\n- DFS vs BFS? \u2192 DFS O(h) space, BFS O(w) space where w can be n/2 for last level\n- Minimum depth? \u2192 LC 111. Different \u2014 must reach a leaf node (null children both sides), not just end of path\n- Diameter of binary tree? \u2192 LC 543. At each node, leftHeight + rightHeight. Track global max.\n- What if it's an N-ary tree? \u2192 Same recursion, max over all children instead of two\n- Iterative DFS using stack? \u2192 Push (node, depth) pairs\n\n### Edge Cases\n- Empty tree \u2192 0\n- Single node \u2192 1\n- All nodes on one side (skewed) \u2192 depth equals n\n- Perfect binary tree \u2192 depth is log n\n- Depth 1 tree (root with leaves only)\n\n### Follow-ups on Your Own Solution\n- `return 1 + max(left, right)` \u2014 simplest form\n- BFS approach: count levels, increment counter when starting new level\n- Tail recursion possible? \u2192 Not naturally in tree traversal\n\n### The Real Trap Question\n*\"Diameter of Binary Tree.\"* \u2192 LC 543. At each node, diameter through that node = leftDepth + rightDepth. Maintain global max. Key insight: diameter may not pass through root.\n\n---"
+  },
+  {
+    "id": 45,
+    "name": "Diameter of Binary Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/diameter-of-binary-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 DFS, at each node compute leftHeight + rightHeight, update global max\n\n### Counter Questions They'll Ask\n- Does diameter always pass through root? \u2192 No! This is the core insight. Must check at every node.\n- What's the relationship between diameter and height? \u2192 Diameter through node = leftHeight + rightHeight\n- What if tree is a line (skewed)? \u2192 Diameter = n-1 (number of edges)\n- Count edges or nodes? \u2192 Problem says edges. If nodes: add 1.\n- N-ary tree diameter? \u2192 Same idea, take top 2 depths among all children\n\n### Edge Cases\n- Empty tree \u2192 0\n- Single node \u2192 0 (no edges)\n- Two nodes \u2192 1\n- Linear tree \u2192 n-1 edges\n- Diameter passing through non-root node \u2192 must check all nodes\n\n### Follow-ups on Your Own Solution\n- Use `int[]` or instance variable for global max (avoid return value collision with height return)\n- The helper function returns HEIGHT not diameter \u2014 diameter is tracked separately\n- Prove that checking at every node covers all possible paths\n\n### The Real Trap Question\n*\"Longest path in a weighted tree.\"* \u2192 Same DFS pattern, but edges have weights. At each node: leftWeightedDepth + rightWeightedDepth. Update global max. O(n).\n\n---"
+  },
+  {
+    "id": 46,
+    "name": "Balanced Binary Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/balanced-binary-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 DFS, return -1 for unbalanced, height otherwise\n\n### Counter Questions They'll Ask\n- What's the naive approach? \u2192 `height(left) - height(right)` at every node \u2192 O(n\u00b2) due to repeated height calls\n- How to optimize to O(n)? \u2192 Combine height calculation and balance check: return -1 if unbalanced\n- What's the definition of balanced? \u2192 |leftHeight - rightHeight| \u2264 1 AND both subtrees balanced\n- AVL tree vs this definition? \u2192 Same definition \u2014 this is exactly an AVL tree property\n- What about checking all subtrees, not just root? \u2192 Must check recursively, not just at root\n\n### Edge Cases\n- Empty tree \u2192 `true`\n- Single node \u2192 `true`\n- Two nodes \u2192 `true`\n- Skewed tree of length 3 \u2192 `false` (height diff = 2)\n- Complete binary tree \u2192 `true`\n\n### Follow-ups on Your Own Solution\n- Bottom-up approach: return height if balanced, -1 if not \u2014 propagate -1 upward\n- Top-down O(n\u00b2) vs bottom-up O(n) \u2014 know both and the difference\n- What does \"return -1\" propagate upward signal?\n\n### The Real Trap Question\n*\"Convert a sorted array to a balanced BST.\"* \u2192 LC 108. Recursively pick middle element as root. O(n) time. Natural balanced structure from middle element selection.\n\n---"
+  },
+  {
+    "id": 47,
+    "name": "Same Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/same-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(h) space \u2014 recursive DFS\n\n### Counter Questions They'll Ask\n- What are the termination cases? \u2192 Both null (true), one null (false), values differ (false)\n- Iterative approach? \u2192 BFS with two queues, or one queue with pairs\n- What if comparing subtrees, not full trees? \u2192 Same recursive call on subtrees\n- What about comparing tree structure only (ignore values)? \u2192 Remove value comparison\n- What about isomorphic trees? \u2192 Trees with same structure, possibly different values\n\n### Edge Cases\n- Both empty \u2192 `true`\n- One empty \u2192 `false`\n- Same values different structure \u2192 `false`\n- Same structure different values \u2192 `false`\n- Single node same value \u2192 `true`\n\n### Follow-ups on Your Own Solution\n- Order of null checks matters \u2014 check both null first, then one null\n- Can be simplified to: `p==null && q==null || p!=null && q!=null && p.val==q.val && sameTree(p.left,q.left) && sameTree(p.right,q.right)`\n- Short-circuit evaluation in the condition\n\n### The Real Trap Question\n*\"Given a binary tree, find if a subtree of it is identical to another given tree.\"* \u2192 LC 572 (Subtree of Another Tree). Call sameTree at every node. O(m*n) naive, O(m+n) with tree hashing.\n\n---"
+  },
+  {
+    "id": 48,
+    "name": "Subtree of Another Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/subtree-of-another-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(m*n) \u2014 at each node in s, check if sameTree(node, t)\n\n### Counter Questions They'll Ask\n- Can you do better than O(m*n)? \u2192 Tree hashing / serialization: serialize both trees, check if t's string is substring of s's string. O(m+n)\n- What serialization avoids false positives? \u2192 Include null markers: `\"12#3##\"` \u2014 must include structure, not just values\n- What if values can repeat? \u2192 Serialization with null markers handles this correctly\n- KMP on serialized trees? \u2192 O(m+n) string matching instead of O(m+n) straight contains\n- What if t is larger than s? \u2192 Immediately false\n\n### Edge Cases\n- t is null \u2192 always `true` (empty tree is subtree of anything)\n- s is null, t not \u2192 `false`\n- t equals s entirely \u2192 `true`\n- Same values at multiple nodes \u2192 check all\n- t is a single leaf \u2192 find matching leaf in s\n\n### Follow-ups on Your Own Solution\n- The key optimization: serialize both to strings with null markers, use `s_serial.contains(t_serial)` \u2014 O(m+n)\n- Why include null markers? \u2192 `[12]` tree and `[1,2]` tree would both serialize to \"12\" without them\n- Merkle hash approach \u2014 hash each subtree, match hashes\n\n### The Real Trap Question\n*\"Count the number of times tree t appears as a subtree in tree s.\"* \u2192 Same isSubtree check, but count instead of return true. Track all matching roots.\n\n---"
+  },
+  {
+    "id": 49,
+    "name": "Lowest Common Ancestor of BST",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(h) time, O(1) space \u2014 use BST property to navigate\n\n### Counter Questions They'll Ask\n- Why can BST LCA be done in O(h) vs general tree O(n)? \u2192 BST ordering tells you which subtree to go to\n- What if it's not a BST (general binary tree)? \u2192 LC 236. Post-order DFS, return node if found, propagate up\n- What if p or q is not in the tree? \u2192 Problem guarantees they are; otherwise check for null returns\n- What if p == q? \u2192 LCA is p itself\n- LCA with parent pointers? \u2192 Walk up from both, find first intersection (like two-pointer on linked lists)\n\n### Edge Cases\n- One node is ancestor of other \u2192 that ancestor is the LCA\n- p and q in same subtree \u2192 LCA is deeper in that subtree\n- p and q on opposite sides of root \u2192 root is LCA\n- Tree is just root \u2192 root is LCA\n- p or q is root \u2192 root is LCA\n\n### Follow-ups on Your Own Solution\n- Iterative: no recursion needed, just walk the tree with a pointer\n- The one-liner condition: if both values < root \u2192 go left; if both > root \u2192 go right; else \u2192 root is LCA\n- General tree LCA is much harder \u2014 know the difference\n\n### The Real Trap Question\n*\"LCA in a general binary tree (not BST).\"* \u2192 LC 236. Post-order DFS: if current node is p or q return it; if both children return non-null, current is LCA; else return whichever child is non-null.\n\n---"
+  },
+  {
+    "id": 50,
+    "name": "Binary Tree Level Order Traversal",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(n) space \u2014 BFS with queue, track level boundaries\n\n### Counter Questions They'll Ask\n- How do you separate levels in BFS? \u2192 Process all nodes in queue at start of each iteration (queue size trick)\n- What's the queue size trick? \u2192 `int levelSize = queue.size()` before inner loop\n- DFS approach for level order? \u2192 Pass depth as parameter, append to result[depth] list\n- Reverse level order? \u2192 LC 107. Same BFS, prepend each level to result or reverse at end\n- Zigzag level order? \u2192 LC 103. Alternate direction of level list insertion\n\n### Edge Cases\n- Empty tree \u2192 return empty list\n- Single node \u2192 `[[root.val]]`\n- All nodes in one branch \u2192 n levels with one element each\n- Perfect binary tree \u2192 log n levels with exponential growth per level\n- Last level has only leaf nodes\n\n### Follow-ups on Your Own Solution\n- The queue size trick guarantees all nodes of current level are processed before moving to next\n- Time/space: O(n) for both \u2014 every node enqueued and dequeued exactly once\n- Can you do it without the levelSize trick? \u2192 Sentinel null node approach, but messier\n\n### The Real Trap Question\n*\"Binary Tree Right Side View.\"* \u2192 LC 199. Level order traversal, take the LAST element of each level. Or DFS with depth tracking, only add first-seen node at each depth (right-biased).\n\n---"
+  },
+  {
+    "id": 51,
+    "name": "Binary Tree Right Side View",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/binary-tree-right-side-view/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 BFS, take last element of each level. Or DFS, right before left.\n\n### Counter Questions They'll Ask\n- BFS vs DFS approach? \u2192 BFS: last of each level. DFS: right-first traversal, first node seen at each depth.\n- What if tree is left-skewed? \u2192 You'd see every node (they're all the \"rightmost\" at their level)\n- Left side view? \u2192 Same but take first of each level (BFS) or left-first DFS\n- What if you want both? \u2192 Two traversals or pass direction as parameter\n\n### Edge Cases\n- Empty tree \u2192 empty list\n- Single node \u2192 `[root.val]`\n- Left-skewed tree \u2192 every node is visible\n- Right-skewed tree \u2192 every node is visible\n- Perfect tree \u2192 only rightmost path of leaves visible on right, but all internal nodes visible too\n\n### Follow-ups on Your Own Solution\n- DFS trick: track result list size vs current depth \u2014 if `depth == result.size()`, first time at this depth, add to result (right-first traversal)\n- BFS is arguably cleaner for this specific problem\n- How does the right-first DFS ensure correctness? \u2192 Right subtree explored first; first node at each depth is rightmost\n\n### The Real Trap Question\n*\"Binary Tree Cameras.\"* \u2192 LC 968. Greedy DFS. Place camera at parent of leaves. Complex state machine (unmonitored, monitored, has camera). Very hard follow-up.\n\n---"
+  },
+  {
+    "id": 52,
+    "name": "Count Good Nodes in Binary Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 DFS, pass max value seen so far on path from root\n\n### Counter Questions They'll Ask\n- What's a \"good\" node? \u2192 Node where its value \u2265 all values on path from root to it\n- Why pass max from top to bottom? \u2192 Each node checks against max-so-far on its path\n- Can root ever not be a good node? \u2192 No \u2014 root has no ancestors, so it's always good\n- What if all nodes have same value? \u2192 All are good nodes\n- What if values are negative? \u2192 Same logic works, init max to Integer.MIN_VALUE\n\n### Edge Cases\n- Empty tree \u2192 0\n- Single node \u2192 1 (root is always good)\n- Monotonically increasing on every path \u2192 all nodes are good\n- Monotonically decreasing from root \u2192 only root is good\n- All same values \u2192 all nodes good\n\n### Follow-ups on Your Own Solution\n- Pass `maxSoFar` as parameter, update it before recursing: `max(maxSoFar, node.val)`\n- Count at current node: `if (node.val >= maxSoFar) count++`\n- Same pattern applies to \"path sum\" problems\n\n### The Real Trap Question\n*\"How many nodes form valid paths from root to leaf where all nodes are good nodes?\"* \u2192 Track whether the entire path so far has been \"good\" \u2014 slightly different condition.\n\n---"
+  },
+  {
+    "id": 53,
+    "name": "Validate Binary Search Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/validate-binary-search-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(h) space \u2014 DFS with min/max bounds\n\n### Counter Questions They'll Ask\n- Why not just check `left.val < root.val < right.val` at each node? \u2192 Fails for non-local violations (e.g., right subtree has node smaller than root's ancestor)\n- What bounds do you pass? \u2192 Pass `(min, max)` range \u2014 node must be strictly within it\n- What if tree has duplicate values? \u2192 BST typically has strict inequality; clarify if duplicates allowed\n- In-order traversal approach? \u2192 Valid BST produces strictly increasing in-order sequence. Check sorted.\n- What if integer values can be Integer.MIN/MAX? \u2192 Use Long.MIN/MAX or null for unbounded\n\n### Edge Cases\n- Empty tree \u2192 `true`\n- Single node \u2192 `true`\n- Root with only left child larger than root \u2192 `false`\n- All nodes same value \u2192 `false` (strict inequality)\n- Left boundary violation deep in right subtree \u2192 caught by max bound propagation\n\n### Follow-ups on Your Own Solution\n- `validate(node, Long.MIN_VALUE, Long.MAX_VALUE)` \u2014 use Long to avoid edge cases with Integer.MIN/MAX values\n- In-order traversal: keep track of previous value, check strictly increasing\n- Both approaches O(n) \u2014 which is cleaner? \u2192 Bounds approach is self-contained per node\n\n### The Real Trap Question\n*\"Find the two nodes that were swapped in a BST and restore it.\"* \u2192 LC 99. In-order traversal finds exactly two violations. Swap the values back. O(n) time, O(1) space with Morris traversal.\n\n---"
+  },
+  {
+    "id": 54,
+    "name": "Kth Smallest Element in BST",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+    "diff": "medium",
+    "article": "**Optimal:** O(h + k) time, O(h) space \u2014 in-order traversal (iterative for early stop)\n\n### Counter Questions They'll Ask\n- Why in-order? \u2192 BST in-order is sorted ascending; kth smallest is kth element\n- Recursive vs iterative? \u2192 Iterative stops early at k, recursive always goes to bottom first\n- What if k > n? \u2192 Invalid; problem guarantees valid k\n- What if BST is modified frequently and you query kth often? \u2192 Augment BST nodes with subtree size \u2014 O(log n) per query\n- Kth largest? \u2192 Reverse in-order (right-root-left) or `n - k + 1` th smallest\n\n### Edge Cases\n- k = 1 \u2192 smallest element (leftmost node)\n- k = n \u2192 largest element (rightmost node)\n- Single node \u2192 must be k = 1\n- Perfectly balanced BST \u2192 k in middle requires traversing half the tree\n- Right-skewed BST \u2192 leftmost node(s) found quickly\n\n### Follow-ups on Your Own Solution\n- Iterative in-order with stack: explicit stack, go left until null, pop, count, go right\n- Early termination: stop as soon as count reaches k\n- Augmented BST for frequent queries: each node stores size of its left subtree\n\n### The Real Trap Question\n*\"Design a BST that supports O(log n) kth smallest queries with frequent inserts/deletes.\"* \u2192 Order Statistics Tree: augment each node with subtree size. AVL or Red-Black tree with size augmentation.\n\n---"
+  },
+  {
+    "id": 55,
+    "name": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) with HashMap \u2014 root from preorder, find in inorder, recurse\n\n### Counter Questions They'll Ask\n- Why do you need both traversals? \u2192 Preorder gives root; inorder gives left/right split\n- Can you reconstruct from two of preorder/postorder? \u2192 Yes: preorder+postorder reconstructs when no duplicates\n- What if there are duplicate values? \u2192 Can't reconstruct uniquely \u2014 problem assumes distinct values\n- What if only one traversal given? \u2192 Not unique without additional info (e.g., it's a BST)\n- Construct from inorder + postorder? \u2192 LC 106. Same idea, root is last in postorder\n\n### Edge Cases\n- Single node \u2192 preorder = inorder = `[val]`\n- Left-skewed tree \u2192 inorder is same as preorder but last element is root\n- Right-skewed tree \u2192 inorder is reversed preorder\n- Balanced tree \u2192 inorder splits evenly\n\n### Follow-ups on Your Own Solution\n- HashMap for inorder index lookup: O(1) vs O(n) linear search \u2192 O(n) total vs O(n\u00b2)\n- Track preorder index with pointer (or pass as parameter), not by slicing arrays\n- Recursion signature: `build(preStart, inStart, inEnd)`\n\n### The Real Trap Question\n*\"Serialize and deserialize a binary tree.\"* \u2192 LC 297. Preorder serialization with null markers. Reconstruction from serialized string using same split logic. Classic interview problem.\n\n---"
+  },
+  {
+    "id": 56,
+    "name": "Binary Tree Maximum Path Sum",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 DFS, at each node compute max gain from left/right, update global max\n\n### Counter Questions They'll Ask\n- Can path go through non-root? \u2192 Yes! The path can start and end at any node. Core insight.\n- Can path go through root? \u2192 Yes, but doesn't have to.\n- Can path go upward? \u2192 A path must go in one direction \u2014 can go through a node's parent, but you model it differently\n- What if all values are negative? \u2192 Minimum is a single node (max negative value)\n- What does each recursive call return? \u2192 Max gain from current node going downward in ONE direction\n\n### Edge Cases\n- All negative values \u2192 max path is the single max-value node\n- Single node \u2192 return its value\n- Path through root \u2192 common case\n- Negative children \u2192 better to not include them (use `max(0, left)` trick only if allowed; here we can't since we need to return actual gain)\n- Chain of negatives with positive in middle \u2192 positive alone is answer\n\n### Follow-ups on Your Own Solution\n- The return value is `node.val + max(0, left, right)` \u2014 only take positive children\n- Global max update: `maxLeft + node.val + maxRight` \u2014 this is a \"complete path through this node\"\n- Why return max of ONE direction? \u2192 Path cannot branch \u2014 can't go left AND right and continue upward\n\n### The Real Trap Question\n*\"Binary Tree Maximum Path Sum where path must go from a leaf to another leaf.\"* \u2192 Must include both subtrees at non-leaf nodes. Different condition: if node is leaf, return val; else must include both children.\n\n---"
+  },
+  {
+    "id": 57,
+    "name": "Serialize and Deserialize Binary Tree",
+    "topic": "Trees",
+    "link": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) \u2014 preorder DFS with null markers for serialization and deserialization\n\n### Counter Questions They'll Ask\n- Why add null markers? \u2192 To uniquely reconstruct tree structure\n- Can you use level-order (BFS) serialization? \u2192 Yes, also valid, different delimiter handling\n- What if values contain the delimiter? \u2192 Use length-prefix encoding or choose safe delimiter\n- Is this the same as codec for BST? \u2192 BST needs only one traversal (no null markers needed since BST property recovers structure)\n- Can you reconstruct without null markers? \u2192 Only if additional constraints (e.g., it's a BST)\n\n### Edge Cases\n- Empty tree \u2192 serialize to `\"null\"` or `\"#\"` or `\"\"`\n- Single node \u2192 `\"val,null,null\"` in preorder\n- Skewed tree \u2192 long chain of null markers on one side\n- Tree with negative values \u2192 handle negative sign in parsing\n- Tree with value 0 \u2192 don't confuse with null marker\n\n### Follow-ups on Your Own Solution\n- Use a global index or iterator for deserialization \u2014 don't split string repeatedly\n- `Arrays.asList(data.split(\",\")).iterator()` \u2014 clean Java approach\n- BFS serialization: level by level, include nulls at each level \u2014 different but valid\n\n### The Real Trap Question\n*\"Serialize and deserialize an N-ary tree.\"* \u2192 Same DFS/BFS approach, but serialize child count at each node to know how many children to reconstruct.\n\n---\n\n# CATEGORY 8: TRIES\n\n---"
+  },
+  {
+    "id": 58,
+    "name": "Implement Trie (Prefix Tree)",
+    "topic": "Tries",
+    "link": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+    "diff": "medium",
+    "article": "**Optimal:** O(m) per operation where m = word length\n\n### Counter Questions They'll Ask\n- Why use Trie vs HashMap for prefix search? \u2192 HashMap can't do prefix search in O(m); Trie can\n- What's the space complexity? \u2192 O(ALPHABET_SIZE * m * n) worst case \u2014 each character is a node\n- How do you mark end of word? \u2192 Boolean `isEndOfWord` flag on each TrieNode\n- What if you need to delete words? \u2192 Check if node has children: if not, delete up; if yes, just unmark endOfWord\n- Compressed Trie (Radix Tree)? \u2192 Merge single-child chains; better space, same functionality\n\n### Edge Cases\n- Insert then search \u2192 found\n- Search prefix that is also a complete word \u2192 startsWith true AND search true\n- Search word that is prefix of inserted word \u2192 depends on endOfWord flag \u2014 search false, startsWith true\n- Empty string \u2192 clarify; usually not a valid word\n- Insert same word twice \u2192 idempotent\n\n### Follow-ups on Your Own Solution\n- TrieNode: `TrieNode[26] children` + `boolean isEnd` vs `HashMap<Character, TrieNode>` \u2014 array is faster, HashMap handles Unicode\n- Why 26 children arrays per node? Only need to allocate when characters exist\n- Delete operation: recursively delete if node has no children and isn't end of another word\n\n### The Real Trap Question\n*\"Add and Search Word with Wildcards.\"* \u2192 LC 211. DFS through Trie, when encountering `.`, try all 26 children. O(26^m) worst case for all wildcards.\n\n---"
+  },
+  {
+    "id": 59,
+    "name": "Design Add and Search Words Data Structure",
+    "topic": "Tries",
+    "link": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "diff": "medium",
+    "article": "**Optimal:** O(m) insert, O(26^m) worst-case search with wildcards \u2014 Trie with DFS\n\n### Counter Questions They'll Ask\n- Why is wildcard search potentially O(26^m)? \u2192 Each `.` tries all 26 branches\n- How do you handle `.` in search? \u2192 DFS through all children of current TrieNode\n- What if multiple wildcards? \u2192 Each `.` multiplies branching factor by 26\n- Optimization for patterns like `a.c`? \u2192 Can prune based on non-wildcard characters\n- RegEx support beyond `.`? \u2192 Much harder: DFS with full regex backtracking or NFA\n\n### Edge Cases\n- Pattern with all dots \u2192 searches entire trie\n- Pattern with no dots \u2192 same as regular Trie search\n- Word longer than any inserted word \u2192 false\n- Empty pattern \u2192 depends on definition\n- Consecutive dots \u2192 O(26^k) where k = consecutive dot count\n\n### Follow-ups on Your Own Solution\n- DFS recursive helper for search\n- Base case: if at end of pattern AND node.isEnd \u2192 found\n- Iterative DFS is possible but recursive is cleaner here\n\n### The Real Trap Question\n*\"Word Search II \u2014 find all words from a dictionary that exist in a 2D board.\"* \u2192 LC 212. Build Trie from dictionary, DFS on board using Trie to prune. O(m*n*4^L) where L = max word length.\n\n---\n\n# CATEGORY 9: HEAP / PRIORITY QUEUE\n\n---"
+  },
+  {
+    "id": 60,
+    "name": "Kth Largest Element in a Stream",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+    "diff": "medium",
+    "article": "**Optimal:** O(log k) per add \u2014 min-heap of size k\n\n### Counter Questions They'll Ask\n- Why min-heap, not max-heap? \u2192 Min-heap of size k: root is kth largest. Max-heap would need to store everything.\n- What if stream has fewer than k elements? \u2192 Return -1 or handle based on problem constraints\n- What if k = 1? \u2192 Just track running maximum (no heap needed)\n- What if k changes dynamically? \u2192 Need to rebuild heap with new k\n- What if you need kth smallest? \u2192 Max-heap of size k\n\n### Edge Cases\n- Initial array has more than k elements \u2192 init min-heap, keep only k\n- All elements same \u2192 kth largest equals that element\n- New element smaller than heap root \u2192 don't add to heap, return current root\n- New element larger than heap root \u2192 pop root, push new element, return new root\n- k larger than stream size \u2192 handle edge case\n\n### Follow-ups on Your Own Solution\n- Initialization: add all elements of initial array one by one via `add()` method\n- `add()` method: push to heap; if size > k, pop; return heap root\n- Time complexity: O(n log k) for initialization, O(log k) per subsequent add\n\n### The Real Trap Question\n*\"Find median from a data stream.\"* \u2192 LC 295. Two heaps: max-heap for lower half, min-heap for upper half. Rebalance to keep sizes equal (or differ by 1). O(log n) insert, O(1) median.\n\n---"
+  },
+  {
+    "id": 61,
+    "name": "Last Stone Weight",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/last-stone-weight/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log n) \u2014 max-heap, smash heaviest two stones repeatedly\n\n### Counter Questions They'll Ask\n- Why max-heap? \u2192 Always need the two heaviest stones\n- What if only one stone left? \u2192 Return its weight\n- What if zero stones left? \u2192 Return 0\n- Can you do better than O(n log n)? \u2192 Not with comparison-based approach\n- What if stones can be equal? \u2192 They annihilate (result is 0, add nothing back)\n\n### Edge Cases\n- Single stone \u2192 return its weight\n- Two same stones \u2192 return 0\n- Two different stones \u2192 return difference\n- All stones same weight \u2192 all annihilate, return 0\n- Array with zeros \u2192 zero-weight stones, no effect\n\n### Follow-ups on Your Own Solution\n- Java max-heap: `new PriorityQueue<>(Collections.reverseOrder())`\n- While loop condition: `heap.size() > 1`\n- If `y - x > 0`, add `y - x` back; if equal, add nothing\n\n### The Real Trap Question\n*\"Last Stone Weight II.\"* \u2192 LC 1049. Partition stones into two groups with minimum sum difference. DP subset sum problem \u2014 very different from the greedy heap approach here.\n\n---"
+  },
+  {
+    "id": 62,
+    "name": "K Closest Points to Origin",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/k-closest-points-to-origin/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log k) \u2014 max-heap of size k, or O(n) average with QuickSelect\n\n### Counter Questions They'll Ask\n- Why max-heap, not min-heap? \u2192 Max-heap of size k: if new point closer than root, swap. Evicts farthest.\n- Can you do O(n)? \u2192 QuickSelect \u2014 partition around kth distance, O(n) average O(n\u00b2) worst\n- Do you need to compute actual distance or distance\u00b2? \u2192 Distance\u00b2 avoids sqrt, same ordering\n- What if k = n? \u2192 Return all points\n- What if multiple points equidistant? \u2192 Problem says return any valid k; pick arbitrary ones\n\n### Edge Cases\n- k = 1 \u2192 closest single point\n- k = n \u2192 return all points\n- Points on origin \u2192 distance 0, always included\n- All equidistant \u2192 any k valid\n- Negative coordinates \u2192 squared distance still positive\n\n### Follow-ups on Your Own Solution\n- Max-heap: maintain size k, root is kth smallest distance. If new < root, replace root.\n- Sort approach: O(n log n) \u2014 simpler but worse than heap\n- QuickSelect for O(n) average: partial sort around pivot\n\n### The Real Trap Question\n*\"Given a streaming feed of points, find k closest at any time.\"* \u2192 Max-heap of size k. Each new point: if closer than heap root, replace root. O(log k) per point.\n\n---"
+  },
+  {
+    "id": 63,
+    "name": "Kth Largest Element in an Array",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) average \u2014 QuickSelect. O(n log k) \u2014 min-heap.\n\n### Counter Questions They'll Ask\n- QuickSelect vs heap \u2014 when to use each? \u2192 QuickSelect O(n) avg for one-time query; heap O(n log k) for streaming\n- What's QuickSelect worst case? \u2192 O(n\u00b2) with bad pivot (sorted array with last element as pivot)\n- How to guarantee O(n) QuickSelect? \u2192 Median-of-medians pivot selection, but constant is large\n- What if you need top k elements, not just kth? \u2192 Min-heap of size k, or partial QuickSelect\n- What if array has duplicates? \u2192 Three-way partition in QuickSelect handles duplicates efficiently\n\n### Edge Cases\n- k = 1 \u2192 maximum element\n- k = n \u2192 minimum element\n- All same elements \u2192 any element is the answer\n- Array of length 1, k = 1 \u2192 return that element\n- Negative numbers \u2192 QuickSelect and heap both handle naturally\n\n### Follow-ups on Your Own Solution\n- QuickSelect: partition around pivot, recurse only on the relevant half\n- Randomize pivot for expected O(n) \u2014 `swap(nums, Random.nextInt(end-start+1)+start, end)`\n- Python: `heapq.nlargest(k, nums)[-1]` \u2014 but know the algorithm\n\n### The Real Trap Question\n*\"Find the median of an unsorted array in O(n).\"* \u2192 QuickSelect for (n/2)th element. Or median-of-medians for guaranteed O(n). Median is specific case of kth largest.\n\n---"
+  },
+  {
+    "id": 64,
+    "name": "Task Scheduler",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/task-scheduler/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 count frequencies, compute idle slots mathematically. Or O(n log n) with greedy simulation.\n\n### Counter Questions They'll Ask\n- What's the mathematical formula? \u2192 `max(n_tasks, (maxFreq - 1) * (n + 1) + countOfMaxFreq)`\n- Why does the formula work? \u2192 Arrange highest-freq task with n cooldown slots; fill with other tasks or idles\n- Greedy simulation approach? \u2192 Max-heap: always schedule most frequent available task\n- What if n = 0? \u2192 No cooldown, answer is just number of tasks\n- What if all tasks same type? \u2192 `(maxFreq - 1) * (n + 1) + 1`\n\n### Edge Cases\n- n = 0 \u2192 all tasks can run consecutively, answer = len(tasks)\n- Single task type \u2192 `(freq - 1) * (n + 1) + 1`\n- All tasks different \u2192 no idle needed if len(tasks) >= n+1\n- Two task types with same max frequency \u2192 formula accounts for `countOfMaxFreq`\n- n > number of unique tasks \u2192 forced idles\n\n### Follow-ups on Your Own Solution\n- Know both approaches: formula O(n) and simulation O(n log n)\n- Simulation: use max-heap + cooldown queue (task, available_time)\n- Explain why `max(n_tasks, formula)` \u2014 formula might be less than actual task count\n\n### The Real Trap Question\n*\"What's the minimum number of idles you can eliminate by reordering?\"* \u2192 Number of idles = `max(0, (maxFreq-1)*(n+1) + countOfMaxFreq - n_tasks)`. Return this directly.\n\n---"
+  },
+  {
+    "id": 65,
+    "name": "Design Twitter",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/design-twitter/",
+    "diff": "medium",
+    "article": "**Optimal:** Tweet: O(1). GetNewsFeed: O(k log n) where n = followees, k = 10 \u2014 min-heap merge\n\n### Counter Questions They'll Ask\n- How do you retrieve the 10 most recent tweets from all followees? \u2192 Min-heap merge of per-user tweet lists\n- How do you maintain tweet ordering? \u2192 Global timestamp counter (increment per tweet)\n- What data structures needed? \u2192 HashMap<userId, List<tweets>>, HashMap<userId, Set<followees>>\n- What if a user follows themselves? \u2192 Include their own tweets in feed\n- What if user has no followees? \u2192 Return their own tweets only\n\n### Edge Cases\n- User never posted \u2192 still show followees' tweets\n- User follows then unfollows \u2192 unfollow removes from followee set\n- Posting more than 10 tweets \u2192 only 10 most recent in feed\n- Empty feed \u2192 return empty list\n- User follows self \u2192 add self to followee set, or handle separately\n\n### Follow-ups on Your Own Solution\n- Min-heap with (negativeTimestamp, userId, tweetIndex) \u2014 negate timestamp for max-first ordering\n- For each followee, start with their most recent tweet. Pop min-heap, optionally push next tweet from that user.\n- Space optimization: only keep last 10 tweets per user\n\n### The Real Trap Question\n*\"How would you scale this to 100M users with real-time feed updates?\"* \u2192 Fan-out on write vs fan-out on read. Celebrity problem (high follower count users). Separate celebrity tweet storage. Redis sorted sets for feeds.\n\n---"
+  },
+  {
+    "id": 66,
+    "name": "Find Median from Data Stream",
+    "topic": "Heap / Priority Queue",
+    "link": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "diff": "medium",
+    "article": "**Optimal:** O(log n) insert, O(1) median \u2014 two heaps (max-heap lower half, min-heap upper half)\n\n### Counter Questions They'll Ask\n- Why two heaps? \u2192 Max-heap gives max of lower half in O(1), min-heap gives min of upper half in O(1)\n- How do you balance the heaps? \u2192 Size difference \u2264 1. After each insert, rebalance.\n- What if stream has even count? \u2192 Median = average of both heap tops\n- What if stream has odd count? \u2192 Median = top of larger heap\n- Can you do O(1) insert? \u2192 Not with comparison-based approach \u2014 O(log n) is optimal\n\n### Edge Cases\n- Single element \u2192 median is that element\n- Two elements \u2192 median is average\n- All same elements \u2192 median is that element\n- Even vs odd total elements \u2192 different median calculation\n- Integer overflow in average \u2192 use `(double)(maxHeap.peek() + minHeap.peek()) / 2`\n\n### Follow-ups on Your Own Solution\n- Insert strategy: always insert into maxHeap first, then balance by moving max to minHeap if maxHeap too large\n- Rebalancing: `if (maxHeap.size() > minHeap.size() + 1) minHeap.add(maxHeap.poll())`\n- Edge case: inserting element larger than minHeap.peek() \u2192 must go to minHeap, then rebalance\n\n### The Real Trap Question\n*\"Find median from data stream where values are in range [0, 100].\"* \u2192 Counting sort: int[101] frequency array. Median found by counting from 0 upward. O(1) insert, O(100) = O(1) median.\n\n---\n\n# CATEGORY 10: BACKTRACKING\n\n---"
+  },
+  {
+    "id": 67,
+    "name": "Subsets",
+    "topic": "Backtracking",
+    "link": "https://leetcode.com/problems/subsets/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n * 2^n) \u2014 backtracking, each element included or not\n\n### Counter Questions They'll Ask\n- How many subsets for n elements? \u2192 2^n\n- Can you generate them iteratively? \u2192 Yes: start with empty set, for each element add it to all existing subsets\n- What if array has duplicates? \u2192 LC 90. Sort first, skip duplicates in same recursive level\n- What's the difference between subsets and combinations? \u2192 Subsets = all possible, combinations = fixed size k\n- What if elements are not unique? \u2192 Sort + skip duplicates\n\n### Edge Cases\n- Empty array \u2192 one subset: `[[]]`\n- Single element \u2192 `[[], [elem]]`\n- Duplicates in input \u2192 must handle separately (LC 90)\n- All same elements \u2192 LC 90 case\n\n### Follow-ups on Your Own Solution\n- Three approaches: backtracking, bit manipulation (0 to 2^n), iterative expansion\n- Bit manipulation: for i from 0 to 2^n, bit j of i determines inclusion of nums[j]\n- Backtracking: at each step, include or exclude current element\n\n### The Real Trap Question\n*\"Count the number of subsets with sum equal to target.\"* \u2192 DP subset sum. `dp[i][j]` = ways to form sum j using first i elements. O(n * target).\n\n---"
+  },
+  {
+    "id": 68,
+    "name": "Combination Sum",
+    "topic": "Backtracking",
+    "link": "https://leetcode.com/problems/combination-sum/",
+    "diff": "medium",
+    "article": "**Optimal:** O(2^(t/min) * k) \u2014 backtracking where t=target, min=smallest candidate, k=avg combo length\n\n### Counter Questions They'll Ask\n- Can you reuse the same element? \u2192 Yes in LC 39, no in LC 40\n- How do you avoid duplicate combinations? \u2192 Only recurse on current or later indices (not earlier)\n- What if no combination exists? \u2192 Return empty list\n- What if target is 0? \u2192 Add current path to result\n- What if negative numbers in candidates? \u2192 Much harder \u2014 can create infinite loops\n\n### Edge Cases\n- Single candidate equals target \u2192 `[[candidate]]`\n- All candidates larger than target \u2192 empty result\n- Target is 0 \u2192 one solution: empty combination\n- Candidate larger than remaining target \u2192 prune that branch\n- Sorted candidates allow early pruning\n\n### Follow-ups on Your Own Solution\n- Sort candidates first \u2192 enables early pruning when `candidate > remaining`\n- Start index prevents duplicates: `for (int i = start; i < candidates.length; i++)`\n- Each element usable unlimited times \u2192 pass `i` (same index) not `i+1` to recursive call\n\n### The Real Trap Question\n*\"Combination Sum with each element used at most once and duplicates in input.\"* \u2192 LC 40. Sort candidates. Skip `if (i > start && candidates[i] == candidates[i-1])` to avoid duplicate combinations.\n\n---"
+  },
+  {
+    "id": 69,
+    "name": "Permutations",
+    "topic": "Backtracking",
+    "link": "https://leetcode.com/problems/permutations/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n! * n) \u2014 backtracking, swap elements or use visited array\n\n### Counter Questions They'll Ask\n- How many permutations of n elements? \u2192 n!\n- What if input has duplicates? \u2192 LC 47. Sort + skip duplicates at same level\n- Can you generate them iteratively? \u2192 Yes: Heap's algorithm or next permutation approach\n- What's next permutation? \u2192 LC 31. Find rightmost ascending pair, swap, reverse suffix\n- What if you only want permutations of length k? \u2192 Stop backtracking at depth k instead of n\n\n### Edge Cases\n- Empty array \u2192 one permutation: `[[]]`\n- Single element \u2192 one permutation: `[[elem]]`\n- Two elements \u2192 two permutations\n- Duplicates in input \u2192 must handle (LC 47)\n\n### Follow-ups on Your Own Solution\n- Swap approach vs visited array approach \u2014 swap is O(n!) space only for results; visited is O(n) extra\n- Swap: swap nums[i] into current position, recurse, swap back (backtrack)\n- Visited: build new list, mark used indices\n\n### The Real Trap Question\n*\"Next Permutation in O(1) space.\"* \u2192 LC 31. Find rightmost `i` where `nums[i] < nums[i+1]`. Find rightmost `j > i` where `nums[j] > nums[i]`. Swap. Reverse from `i+1` to end.\n\n---"
+  },
+  {
+    "id": 70,
+    "name": "Subsets II (with duplicates)",
+    "topic": "Backtracking",
+    "link": "https://leetcode.com/problems/subsets-ii/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n * 2^n) \u2014 sort + skip duplicate elements at same recursion level\n\n### Counter Questions They'll Ask\n- How do you avoid duplicate subsets? \u2192 Sort array, then `if (i > start && nums[i] == nums[i-1]) continue`\n- Why sort first? \u2192 Brings duplicates together so skip condition works\n- Why `i > start` not `i > 0`? \u2192 `i > 0` would skip first occurrence of duplicates incorrectly at start of level\n- What's the difference from Subsets I? \u2192 Only addition is the sort + skip condition\n- What if more than 2 duplicates? \u2192 Same skip condition handles any number of duplicates\n\n### Edge Cases\n- All same elements `[1,1,1]` \u2192 subsets: `[], [1], [1,1], [1,1,1]`\n- One pair of duplicates \u2192 careful deduplication\n- No duplicates \u2192 same as LC 78\n- Empty array \u2192 `[[]]`\n\n### Follow-ups on Your Own Solution\n- The skip condition is subtle \u2014 practice explaining why `i > start` not `i > 0`\n- Same pattern used in Combination Sum II and Permutations II\n- Draw the recursion tree to verify no duplicates\n\n### The Real Trap Question\n*\"Count distinct subsets.\"* \u2192 For n elements with frequency counts f1, f2, ..., fk, answer is `(f1+1)(f2+1)...(fk+1)`. Pure math, no backtracking needed.\n\n---"
+  },
+  {
+    "id": 71,
+    "name": "Word Search",
+    "topic": "Backtracking",
+    "link": "https://leetcode.com/problems/word-search/",
+    "diff": "hard",
+    "article": "**Optimal:** O(m * n * 4^L) \u2014 DFS + backtracking on grid where L = word length\n\n### Counter Questions They'll Ask\n- How do you avoid revisiting cells in same path? \u2192 Mark cell as visited (e.g., temp replace with '#'), backtrack after\n- Can a cell be used twice in one path? \u2192 No, must mark visited\n- What if word is longer than total cells? \u2192 Immediately false\n- Multiple words to search? \u2192 LC 212. Build Trie from all words, DFS with Trie\n- What if grid has very long word? \u2192 4^L grows fast, but pruning via visited + Trie helps\n\n### Edge Cases\n- Word not in grid \u2192 false\n- Grid is 1x1 \u2192 only matches single character word\n- Word longer than grid \u2192 false\n- All same characters \u2192 might still not spell word\n- Word starts at edge or corner \u2192 DFS handles boundary conditions\n\n### Follow-ups on Your Own Solution\n- Restore cell after DFS: `char temp = board[r][c]; board[r][c] = '#'; dfs(); board[r][c] = temp`\n- Directions array: `int[][] dirs = {{0,1},{0,-1},{1,0},{-1,0}}`\n- Early termination: if remaining word length > remaining unvisited cells, prune\n\n### The Real Trap Question\n*\"Word Search II \u2014 find ALL words from a dictionary in a grid.\"* \u2192 LC 212. Build Trie from dictionary. DFS with Trie navigation. When `isEnd`, add to results. Prune Trie nodes with no remaining words to optimize.\n\n---\n\n# CATEGORY 11: GRAPHS\n\n---"
+  },
+  {
+    "id": 72,
+    "name": "Number of Islands",
+    "topic": "Graphs",
+    "link": "https://leetcode.com/problems/number-of-islands/",
+    "diff": "hard",
+    "article": "**Optimal:** O(m*n) \u2014 DFS/BFS, mark visited cells\n\n### Counter Questions They'll Ask\n- DFS vs BFS vs Union-Find? \u2192 All O(m*n). DFS simple recursion, BFS queue, Union-Find good for dynamic grid\n- Can you modify the grid? \u2192 Mark '1' \u2192 '0' or '2' for visited. Ask interviewer.\n- 4-directional or 8-directional? \u2192 Problem says 4-directional, but clarify\n- What if grid is very large? \u2192 Union-Find or iterative DFS (no stack overflow)\n- Number of lakes? \u2192 Count surrounded '0' regions \u2014 same DFS but on '0' cells\n\n### Edge Cases\n- Empty grid \u2192 0\n- All water \u2192 0\n- All land \u2192 1\n- Single cell land \u2192 1\n- Single row or column \u2192 count connected land segments\n\n### Follow-ups on Your Own Solution\n- Union-Find approach: each '1' initialized as own component, merge adjacent '1's\n- Union-Find advantage: can handle dynamic additions (what if cells change from water to land?)\n- DFS can cause stack overflow for very large grids \u2014 use iterative with explicit stack\n\n### The Real Trap Question\n*\"Max area of island.\"* \u2192 LC 695. Same DFS/BFS, but return size of each island. Track max. Trivial extension \u2014 they want to see you adapt quickly.\n\n---"
+  },
+  {
+    "id": 73,
+    "name": "Clone Graph",
+    "topic": "Graphs",
+    "link": "https://leetcode.com/problems/clone-graph/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time and space \u2014 DFS/BFS with HashMap<original, clone>\n\n### Counter Questions They'll Ask\n- How do you handle cycles? \u2192 HashMap prevents re-cloning already visited nodes\n- What if the graph is disconnected? \u2192 Problem assumes connected; if not, handle multiple starting nodes\n- DFS vs BFS? \u2192 Both O(n+e) where e = edges\n- Deep copy vs shallow copy? \u2192 Deep copy \u2014 new Node objects, not references\n- What if graph has no edges? \u2192 Clone single node with empty neighbors list\n\n### Edge Cases\n- Empty graph (null node) \u2192 return null\n- Single node no edges \u2192 clone with empty neighbors\n- Node pointing to itself \u2192 cycle, HashMap handles it\n- Node appearing in multiple neighbors' lists \u2192 same clone object reused correctly\n\n### Follow-ups on Your Own Solution\n- HashMap maps original \u2192 clone. Check map first before creating new clone.\n- Order doesn't matter for DFS vs BFS \u2014 both visit each node once\n- Why HashMap<Node, Node> not HashMap<Integer, Node>? \u2192 Node val might not be unique; use node reference as key\n\n### The Real Trap Question\n*\"Deep copy a graph where nodes contain arbitrary data structures.\"* \u2192 Same HashMap approach, but recursively deep copy all nested objects. Generalized object graph copy.\n\n---"
+  },
+  {
+    "id": 74,
+    "name": "Pacific Atlantic Water Flow",
+    "topic": "Graphs",
+    "link": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+    "diff": "hard",
+    "article": "**Optimal:** O(m*n) \u2014 reverse BFS/DFS from both oceans simultaneously\n\n### Counter Questions They'll Ask\n- Why reverse the problem (go from ocean to grid)? \u2192 Forward direction (from each cell to ocean) requires checking all paths \u2014 expensive\n- What does \"water flows to Pacific AND Atlantic\" mean? \u2192 Cell must be reachable from both oceans via non-decreasing path (reverse: reachable going uphill)\n- How to track which cells reach which ocean? \u2192 Two boolean matrices or two BFS queues\n- What if grid is all same height? \u2192 Every cell reaches both oceans (water flows anywhere)\n- 4-directional or 8-directional? \u2192 4-directional\n\n### Edge Cases\n- Single cell \u2192 reaches both if at corner\n- 1\u00d7n or m\u00d71 grid \u2192 edge cells are ocean borders\n- All same heights \u2192 all cells in result\n- Monotonically increasing from Pacific to Atlantic \u2192 only Atlantic-border cells reach Atlantic\n\n### Follow-ups on Your Own Solution\n- Two separate BFS/DFS: one from Pacific borders (top + left), one from Atlantic (bottom + right)\n- Condition: `nextHeight >= currentHeight` (reverse flow: going uphill is valid in reverse)\n- Result: cells in intersection of both reachable sets\n\n### The Real Trap Question\n*\"If the grid represents elevation and rain falls on every cell, which cells drain into the sea (any ocean)?\"* \u2192 Simpler \u2014 just BFS/DFS from each ocean, find union.\n\n---"
+  },
+  {
+    "id": 75,
+    "name": "Course Schedule",
+    "topic": "Graphs",
+    "link": "https://leetcode.com/problems/course-schedule/",
+    "diff": "hard",
+    "article": "**Optimal:** O(V+E) \u2014 topological sort via DFS cycle detection or Kahn's BFS\n\n### Counter Questions They'll Ask\n- What is topological sort? \u2192 Linear ordering of nodes where all directed edges point forward\n- DFS cycle detection vs Kahn's BFS? \u2192 DFS uses 3-color marking (unvisited, visiting, visited); Kahn's uses in-degree counts\n- How does cycle detection indicate impossibility? \u2192 A cycle means circular dependency \u2014 can't complete all courses\n- Return the actual order? \u2192 LC 210. Same algorithm, collect nodes in topological order\n- What if multiple valid orderings? \u2192 Return any one valid ordering\n\n### Edge Cases\n- No prerequisites \u2192 take any order, return `true`\n- Single course no prereqs \u2192 `true`\n- Self-loop `[[0,0]]` \u2192 cycle \u2192 `false`\n- Two courses mutually dependent \u2192 cycle \u2192 `false`\n- Disconnected graph \u2192 check all nodes (DFS from each unvisited node)\n\n### Follow-ups on Your Own Solution\n- DFS: states 0=unvisited, 1=visiting (in current path), 2=visited. Cycle if we reach state 1 node.\n- Kahn's: compute in-degrees, queue all zero in-degree nodes, process and reduce neighbors' in-degrees\n- Which is more intuitive? \u2192 Kahn's; which is asked more? \u2192 Both equally\n\n### The Real Trap Question\n*\"Course Schedule III \u2014 given duration and deadline for each course, maximize courses taken.\"* \u2192 LC 630. Greedy + max-heap. Sort by deadline. Take course if fits; else replace longest taken course if current is shorter. O(n log n).\n\n---\n\n# CATEGORY 12: DYNAMIC PROGRAMMING\n\n---"
+  },
+  {
+    "id": 76,
+    "name": "Climbing Stairs",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/climbing-stairs/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 Fibonacci-style DP\n\n### Counter Questions They'll Ask\n- What if you can take 1, 2, or 3 steps? \u2192 dp[i] = dp[i-1] + dp[i-2] + dp[i-3]\n- What if you can take up to k steps? \u2192 dp[i] = sum(dp[i-1] to dp[i-k])\n- Closed-form formula? \u2192 Golden ratio / Fibonacci formula \u2014 O(log n) with matrix exponentiation\n- Minimum cost to climb stairs? \u2192 LC 746. dp[i] = cost[i] + min(dp[i-1], dp[i-2])\n- Number of paths with exactly k steps of size 2? \u2192 Combinatorics\n\n### Edge Cases\n- n = 1 \u2192 1 way\n- n = 2 \u2192 2 ways\n- n = 0 \u2192 1 way (already there, debatable)\n- Large n \u2192 no overflow concern for count? \u2192 May need long or BigInteger for very large n\n\n### Follow-ups on Your Own Solution\n- O(1) space: only need last 2 values\n- Recognize this IS Fibonacci \u2014 `f(n) = f(n-1) + f(n-2)`, f(1)=1, f(2)=2\n- Matrix exponentiation for O(log n): [[1,1],[1,0]]^n gives Fibonacci\n\n### The Real Trap Question\n*\"Count paths in a grid from top-left to bottom-right moving only right or down.\"* \u2192 LC 62. DP: `dp[i][j] = dp[i-1][j] + dp[i][j-1]`. Same Fibonacci pattern in 2D.\n\n---"
+  },
+  {
+    "id": 77,
+    "name": "House Robber",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/house-robber/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 dp[i] = max(dp[i-2] + nums[i], dp[i-1])\n\n### Counter Questions They'll Ask\n- Houses in a circle? \u2192 LC 213. Two passes: rob houses [0..n-2] and [1..n-1], take max\n- In a binary tree? \u2192 LC 337. DFS with pair return: (rob_this, skip_this)\n- What if you can skip at most 2 adjacent houses? \u2192 dp[i] = max(dp[i-1], dp[i-2]+nums[i], dp[i-3]+nums[i])\n- Return the actual houses robbed, not just amount? \u2192 Track decisions in DP array, backtrack\n- Minimum number of houses to rob to get at least k? \u2192 Different DP formulation\n\n### Edge Cases\n- Empty array \u2192 0\n- Single house \u2192 rob it\n- Two houses \u2192 max of both\n- All zeros \u2192 0\n- Alternating small/large \u2192 DP handles optimally\n\n### Follow-ups on Your Own Solution\n- O(1) space: only need prev and prev_prev\n- Recurrence: `dp[i] = max(dp[i-1], dp[i-2] + nums[i])`\n- Initialization: `dp[0] = nums[0]`, `dp[1] = max(nums[0], nums[1])`\n\n### The Real Trap Question\n*\"House Robber on a Binary Tree.\"* \u2192 LC 337. Each node returns `(max_if_robbed, max_if_not_robbed)`. If robbed: `node.val + left[1] + right[1]`. If not: `max(left) + max(right)`. O(n).\n\n---"
+  },
+  {
+    "id": 78,
+    "name": "Longest Palindromic Substring",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) Manacher's algorithm. O(n\u00b2) expand-around-center. O(n\u00b2) DP.\n\n### Counter Questions They'll Ask\n- What's the O(n\u00b2) approach? \u2192 Expand around each center (n centers for odd, n-1 for even)\n- What's Manacher's algorithm? \u2192 O(n) using symmetry property of palindromes \u2014 rarely expected in interview\n- Count of palindromic substrings? \u2192 LC 647. Same expand-around-center, count instead of max\n- Longest palindromic subsequence? \u2192 LC 516. DP, different problem \u2014 subsequence not substring\n- Can you use hashing? \u2192 Rabin-Karp + binary search for O(n log n)\n\n### Edge Cases\n- Single character \u2192 itself is palindrome\n- All same characters \u2192 entire string is palindrome\n- Two characters same \u2192 2-length palindrome\n- Two characters different \u2192 single char palindrome\n- No palindrome longer than 1 \u2192 return any single char\n\n### Follow-ups on Your Own Solution\n- Handle odd (single center) and even (between two centers) separately\n- Expand: `while (l >= 0 && r < n && s[l] == s[r]) l--; r++`\n- Track `start` and `maxLen`, return `s.substring(start, start + maxLen)`\n\n### The Real Trap Question\n*\"Minimum cuts to partition a string into palindromes.\"* \u2192 LC 132. DP: `dp[i]` = min cuts for `s[0..i]`. For each palindrome `s[j..i]`, `dp[i] = min(dp[j-1] + 1)`. O(n\u00b2).\n\n---"
+  },
+  {
+    "id": 79,
+    "name": "Coin Change",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/coin-change/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n * amount) \u2014 bottom-up DP\n\n### Counter Questions They'll Ask\n- Minimum coins vs number of ways? \u2192 This is minimum coins (LC 322). Number of ways is LC 518 (unbounded knapsack).\n- What if infinite supply of each coin? \u2192 Yes, coins can be reused \u2014 this is the unbounded variant\n- Greedy works here? \u2192 Only with specific coin systems (e.g., US coins). General case requires DP.\n- Top-down vs bottom-up? \u2192 Both O(n * amount). Top-down is memoized recursion.\n- Reconstruct actual coins used? \u2192 Track `parent` array, backtrack from amount to 0\n\n### Edge Cases\n- Amount = 0 \u2192 0 coins\n- No solution possible \u2192 return -1\n- Single coin equals amount \u2192 1 coin\n- Single coin doesn't divide amount \u2192 -1 if it's the only coin\n- Coin larger than amount \u2192 skip it\n\n### Follow-ups on Your Own Solution\n- Initialize `dp` array with `amount + 1` (or infinity) \u2014 sentinel for \"unreachable\"\n- `dp[0] = 0`; for each amount `i`, try each coin: `dp[i] = min(dp[i], dp[i - coin] + 1)`\n- Return `dp[amount] == amount + 1 ? -1 : dp[amount]`\n\n### The Real Trap Question\n*\"Number of ways to make change.\"* \u2192 LC 518. Same DP but sum instead of min: `dp[i] += dp[i - coin]`. Classic unbounded knapsack counting variant.\n\n---"
+  },
+  {
+    "id": 80,
+    "name": "Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log n) \u2014 patience sorting / binary search. O(n\u00b2) basic DP.\n\n### Counter Questions They'll Ask\n- O(n\u00b2) DP approach? \u2192 `dp[i]` = LIS ending at index i. For each j < i: if `nums[j] < nums[i]`, `dp[i] = max(dp[i], dp[j]+1)`\n- O(n log n) approach? \u2192 Maintain tails array. Binary search for position to replace. `tails` array is always sorted.\n- Return actual subsequence vs length? \u2192 Length is easy. Actual sequence requires tracking predecessors.\n- Longest non-decreasing subsequence? \u2192 Replace `<` with `<=` in comparisons\n- Longest decreasing subsequence? \u2192 Reverse array, solve LIS\n\n### Edge Cases\n- Single element \u2192 LIS = 1\n- All same elements \u2192 LIS = 1 (strictly increasing)\n- All decreasing \u2192 LIS = 1\n- All increasing \u2192 LIS = n\n- Negative numbers \u2192 same algorithm\n\n### Follow-ups on Your Own Solution\n- The `tails` array in O(n log n): `tails[i]` = smallest tail of all increasing subsequences of length `i+1`\n- `tails` is NOT the actual LIS \u2014 it's a construction aid\n- Binary search: `bisect_left` for strict increase, `bisect_right` for non-strict\n\n### The Real Trap Question\n*\"Russian Doll Envelopes.\"* \u2192 LC 354. Sort by width ascending, height descending. Then LIS on heights. The descending height sort prevents using multiple envelopes of same width. O(n log n).\n\n---"
+  },
+  {
+    "id": 81,
+    "name": "Unique Paths",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/unique-paths/",
+    "diff": "medium",
+    "article": "**Optimal:** O(m*n) DP or O(min(m,n)) combinatorics\n\n### Counter Questions They'll Ask\n- Can you do better than O(m*n)? \u2192 Yes: combinatorics. Total moves = m+n-2, choose m-1 right moves: C(m+n-2, m-1)\n- Unique paths with obstacles? \u2192 LC 63. dp[i][j] = 0 if obstacle, else dp[i-1][j] + dp[i][j-1]\n- What if you can move in all 4 directions? \u2192 Graph problem, BFS/DFS, no longer simple DP\n- Minimum path sum? \u2192 LC 64. Same DP structure, sum instead of count\n- Space optimization? \u2192 O(n) space using 1D rolling array\n\n### Edge Cases\n- 1\u00d71 grid \u2192 1 path\n- 1\u00d7n or m\u00d71 grid \u2192 1 path (only one direction)\n- Very large m, n \u2192 combinatorics formula, overflow with regular int, use long or BigInteger\n\n### Follow-ups on Your Own Solution\n- O(n) space: `dp[j] = dp[j] + dp[j-1]` in-place row update\n- Combinatorics: C(m+n-2, m-1) \u2014 precompute factorials for O(min(m,n)) time\n- DP base case: first row and column all 1s\n\n### The Real Trap Question\n*\"Unique Paths in 3D \u2014 how many paths from (0,0,0) to (x,y,z) moving only in positive directions?\"* \u2192 3D DP: `dp[i][j][k] = dp[i-1][j][k] + dp[i][j-1][k] + dp[i][j][k-1]`. Same pattern, one more dimension.\n\n---"
+  },
+  {
+    "id": 82,
+    "name": "Jump Game",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/jump-game/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 greedy, track maximum reachable index\n\n### Counter Questions They'll Ask\n- Greedy vs DP? \u2192 Both O(n). Greedy is simpler: track `maxReach`, if `i > maxReach`, stuck.\n- Minimum jumps? \u2192 LC 45. Greedy BFS-like: track current range and next range per jump.\n- Jump Game with costs? \u2192 DP variant\n- What if you can jump backwards? \u2192 Graph problem, not greedy/DP\n- What if jumps are exact (must jump exactly nums[i] steps)? \u2192 Different problem, cycle detection needed\n\n### Edge Cases\n- Single element \u2192 already at end, `true`\n- Last element zero \u2192 only false if you can't reach it from earlier\n- First element zero, more elements \u2192 `false`\n- All zeros \u2192 `false` (unless single element)\n- All large values \u2192 easily `true`\n\n### Follow-ups on Your Own Solution\n- `maxReach = max(maxReach, i + nums[i])` at each step\n- If `i > maxReach` at any point, return `false`\n- Can also use right-to-left approach: find last position that can reach current goal, move goal left\n\n### The Real Trap Question\n*\"Jump Game II \u2014 minimum number of jumps.\"* \u2192 LC 45. Greedy: maintain current range `[l, r]` of this jump. Extend `r` to max reachable from any position in `[l, r]`. Increment jump count. O(n).\n\n---"
+  },
+  {
+    "id": 83,
+    "name": "Word Break",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/word-break/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n\u00b2 * m) where m = avg word length \u2014 DP with set lookup\n\n### Counter Questions They'll Ask\n- Return all valid sentences? \u2192 LC 140. Backtracking with memoization\n- What if wordDict is very large? \u2192 Trie for O(n\u00b2) without the m factor\n- What if same word used multiple times? \u2192 Allowed by default \u2014 it's unbounded use\n- What's the DP definition? \u2192 `dp[i]` = true if `s[0..i-1]` can be segmented\n- What's the time complexity? \u2192 O(n\u00b2) for all substrings, O(m) for set lookup = O(n\u00b2 * m). With Trie: O(n\u00b2).\n\n### Edge Cases\n- Empty string \u2192 `true` (vacuously)\n- No word in dict matches \u2192 `false`\n- Single character string in dict \u2192 `true`\n- String is single word in dict \u2192 `true`\n- Word dict has long words longer than s \u2192 no match possible\n\n### Follow-ups on Your Own Solution\n- `dp[0] = true` (empty string base case)\n- For each i, for each j < i: if `dp[j]` and `s[j..i]` in wordSet \u2192 `dp[i] = true`\n- Early break once `dp[i]` is true\n- Trie optimization: build Trie from wordDict, match from each dp-valid position\n\n### The Real Trap Question\n*\"Return all possible word break sentences.\"* \u2192 LC 140. DFS with memoization: `memo[i]` = list of sentences from `s[i..]`. Exponential in worst case (e.g., `\"aaaa\"` with dict `[\"a\",\"aa\",\"aaa\"]`).\n\n---"
+  },
+  {
+    "id": 84,
+    "name": "Combination Sum IV",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/combination-sum-iv/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n * target) \u2014 DP where `dp[i]` = number of combinations summing to i\n\n### Counter Questions They'll Ask\n- Is this combinations or permutations? \u2192 Order matters here (permutations) \u2014 `[1,2]` and `[2,1]` are different\n- What if order doesn't matter? \u2192 Classic combination sum with DP \u2014 different recurrence\n- What if negative numbers? \u2192 Infinite solutions possible, problem constrains to positive\n- What if elements can be used unlimited times? \u2192 Yes, this is the unbounded variant\n- Return actual combinations? \u2192 Exponential output \u2014 backtracking needed\n\n### Edge Cases\n- Target = 0 \u2192 1 (empty combination)\n- No element \u2264 target \u2192 0\n- Single element equals target \u2192 1\n- Overflow? \u2192 Use long for dp array (number of combinations can be huge)\n- Elements larger than target \u2192 contribute nothing to dp[target]\n\n### Follow-ups on Your Own Solution\n- `dp[0] = 1` (one way to make 0: choose nothing)\n- For each `i` from 1 to target: `dp[i] += dp[i - num]` for each `num` in nums where `num \u2264 i`\n- Outer loop on target, inner on nums \u2014 this counts ordered sequences (permutations)\n- Reverse loops \u2192 counts unordered combinations (like Coin Change II)\n\n### The Real Trap Question\n*\"What if you're limited to at most k elements in each combination?\"* \u2192 Add dimension: `dp[i][j]` = ways to make sum i using exactly j elements. 2D DP. O(target * k * n).\n\n---"
+  },
+  {
+    "id": 85,
+    "name": "House Robber II",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/house-robber-ii/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 two House Robber I passes: [0..n-2] and [1..n-1]\n\n### Counter Questions They'll Ask\n- Why two passes? \u2192 First and last houses are adjacent in circle \u2014 can't rob both\n- Can you do it in one pass? \u2192 No \u2014 must separate the two cases\n- What if n = 1? \u2192 Rob the single house\n- What if n = 2? \u2192 Max of two houses\n- What if n = 3? \u2192 Max of any single house (all three adjacent to each other)\n\n### Edge Cases\n- n = 1 \u2192 nums[0]\n- n = 2 \u2192 max(nums[0], nums[1])\n- n = 3 \u2192 max of all three (each adjacent to both others, so can only pick one)\n- All zeros \u2192 0\n- One large house \u2192 robber takes it\n\n### Follow-ups on Your Own Solution\n- Reuse LC 198 `robLinear(nums, start, end)` function \u2014 clean code\n- `max(robLinear(0, n-2), robLinear(1, n-1))`\n- O(1) space \u2014 only track prev and prev_prev in each linear pass\n\n### The Real Trap Question\n*\"House Robber on a Binary Tree.\"* \u2192 LC 337. DFS returns `(rob, skip)` for each subtree. If rob: `val + left.skip + right.skip`. If skip: `max(left) + max(right)`. O(n).\n\n---"
+  },
+  {
+    "id": 86,
+    "name": "Decode Ways",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/decode-ways/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 DP similar to climbing stairs\n\n### Counter Questions They'll Ask\n- What are the valid codes? \u2192 1-26 map to A-Z\n- How does '0' affect things? \u2192 '0' alone can't be decoded; must be part of 10 or 20\n- What if string starts with '0'? \u2192 0 ways immediately\n- What about leading zeros after a non-zero? \u2192 e.g., \"30\" \u2014 3 can't pair with 0 to make valid code (only 10, 20 are valid)\n- What about '27', '30', etc.? \u2192 Invalid two-digit codes, can't decode as pair\n\n### Edge Cases\n- \"0\" \u2192 0 ways\n- \"10\" \u2192 1 way (J)\n- \"100\" \u2192 0 ways (10, then 0 alone = invalid)\n- \"226\" \u2192 3 ways\n- \"11106\" \u2192 2 ways\n\n### Follow-ups on Your Own Solution\n- `dp[i]` = ways to decode `s[0..i-1]`\n- Single digit valid (1-9): `dp[i] += dp[i-1]`\n- Two digits valid (10-26): `dp[i] += dp[i-2]`\n- Don't forget `dp[0] = 1` (empty string, one way) and `dp[1] = s[0] != '0' ? 1 : 0`\n\n### The Real Trap Question\n*\"Decode Ways II \u2014 '*' can be any digit 1-9.\"* \u2192 LC 639. Same DP but each '*' multiplies possibilities. Handle `'*'` \u00d7 `'*'` two-digit combos carefully. Modular arithmetic for large output.\n\n---"
+  },
+  {
+    "id": 87,
+    "name": "Longest Common Subsequence",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/longest-common-subsequence/",
+    "diff": "hard",
+    "article": "**Optimal:** O(m*n) time, O(m*n) or O(min(m,n)) space \u2014 2D DP\n\n### Counter Questions They'll Ask\n- Subsequence vs substring? \u2192 Subsequence: non-contiguous. Substring: contiguous.\n- Reconstruct actual LCS? \u2192 Backtrack through dp table from dp[m][n]\n- Space optimization? \u2192 O(min(m,n)) \u2014 rolling two rows\n- Edit distance relationship? \u2192 Edit distance uses similar DP structure; LCS can derive edit distance\n- LCS of 3+ strings? \u2192 3D DP, O(m*n*p)\n\n### Edge Cases\n- One empty string \u2192 LCS = 0\n- Same strings \u2192 LCS = length of either\n- No common characters \u2192 LCS = 0\n- One is subsequence of other \u2192 LCS = shorter string length\n- All same characters \u2192 min(m, n)\n\n### Follow-ups on Your Own Solution\n- Recurrence: `dp[i][j] = dp[i-1][j-1] + 1` if chars match, else `max(dp[i-1][j], dp[i][j-1])`\n- Space optimization: `curr[j]` and `prev[j]` arrays instead of full 2D\n- Edit distance: `dp[i][j]` = min edits to convert `s1[0..i]` to `s2[0..j]`\n\n### The Real Trap Question\n*\"Shortest Common Supersequence.\"* \u2192 LC 1092. Length = m + n - LCS(s1, s2). Construct it by tracing LCS table. O(m*n).\n\n---"
+  },
+  {
+    "id": 88,
+    "name": "Maximum Product Subarray",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/maximum-product-subarray/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n) time, O(1) space \u2014 track both max and min product at each step\n\n### Counter Questions They'll Ask\n- Why track minimum? \u2192 Negative * negative = positive \u2014 current min might become new max\n- What if all negatives? \u2192 Answer is max single element or largest-magnitude pair\n- What if zeros? \u2192 Reset both max and min to 1 after zero (or to the element itself)\n- Maximum sum subarray (Kadane's)? \u2192 Simpler \u2014 no need to track min\n- Return indices of subarray? \u2192 Harder \u2014 need to track boundaries of both max and min\n\n### Edge Cases\n- All positive \u2192 entire array is max product\n- Single negative \u2192 that negative is the answer\n- Zero in array \u2192 resets product, splits problem\n- Even count of negatives \u2192 product of all is positive\n- Odd count of negatives \u2192 exclude one end negative, two passes needed conceptually\n\n### Follow-ups on Your Own Solution\n- `maxProd = max(num, maxProd * num, minProd * num)`\n- `minProd = min(num, maxProd_prev * num, minProd_prev * num)` \u2014 use `prev` values!\n- Common bug: using updated maxProd in minProd calculation\n\n### The Real Trap Question\n*\"Maximum product of three numbers in an array.\"* \u2192 Sort, compare: `max(last3, first2*last1)`. O(n log n) with sort, O(n) by tracking top-2 and bottom-2. Product not subarray \u2014 different problem.\n\n---"
+  },
+  {
+    "id": 89,
+    "name": "Word Break II (bonus \u2014 sometimes in Blind 75 extended)",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/word-break-ii/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n * 2^n) worst case \u2014 backtracking with memoization\n\n### Counter Questions They'll Ask\n- How to avoid recomputation? \u2192 Memoize: `memo[i]` = list of sentences starting at index i\n- What's worst case? \u2192 `\"aaaa\"` with dict `[\"a\",\"aa\",\"aaa\",\"aaaa\"]` \u2014 exponential sentences\n- How does this differ from Word Break I? \u2192 WB1 returns boolean; WB2 returns all sentences\n- Can Trie help? \u2192 Trie reduces substring matching but output is still potentially exponential\n- Early termination possible? \u2192 Prune branches where WB1 returns false\n\n### Edge Cases\n- No valid segmentation \u2192 empty list\n- Multiple ways for same string \u2192 all included\n- Single word solution \u2192 one sentence\n- Same word appearing multiple times in dict \u2192 still one way per position\n\n### Follow-ups on Your Own Solution\n- Two-step optimization: run WB1 first, if false return early; then run WB2\n- Memoization map: `String \u2192 List<String>` for suffix starting at each index\n- Build sentences bottom-up or top-down with memoization\n\n### The Real Trap Question\n*\"What's the time complexity of Word Break II in the worst case and can it be improved?\"* \u2192 O(n * 2^n) is tight for exponential output. With output bounded to k sentences, O(n * k). Can't do better asymptotically due to output size.\n\n---"
+  },
+  {
+    "id": 90,
+    "name": "Partition Equal Subset Sum",
+    "topic": "Dynamic Programming",
+    "link": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n * sum) \u2014 0/1 knapsack DP, or O(n * sum/64) with bitset\n\n### Counter Questions They'll Ask\n- How do you reduce to subset sum? \u2192 If total sum is odd, impossible. Else find subset summing to sum/2.\n- DP vs backtracking? \u2192 DP is O(n * sum), backtracking O(2^n) \u2014 DP preferred\n- Bitset optimization? \u2192 `dp |= dp << nums[i]` \u2014 O(n * sum/64)\n- What if you need to return the actual partition? \u2192 Track decisions in 2D boolean array\n- Partition into k equal subsets? \u2192 LC 698. Backtracking, much harder\n\n### Edge Cases\n- Odd total sum \u2192 `false`\n- Single element \u2192 can only partition if element is 0 (two empty-ish subsets, debatable)\n- Two elements equal \u2192 `true`\n- All elements same, odd count \u2192 `false`\n- Empty array \u2192 `true` vacuously (or `false` \u2014 clarify)\n\n### Follow-ups on Your Own Solution\n- `dp[j]` = can we achieve sum j with subset of nums\n- For each num: iterate j from target down to num: `dp[j] |= dp[j - num]`\n- Iterate backwards to prevent using same element twice (0/1 knapsack)\n\n### The Real Trap Question\n*\"Partition into k equal subsets.\"* \u2192 LC 698. Backtracking with bitmask DP: `dp[mask]` = current sum of partial group. O(n * 2^n). Much harder than partition into 2.\n\n---\n\n# CATEGORY 13: INTERVALS\n\n---"
+  },
+  {
+    "id": 91,
+    "name": "Insert Interval",
+    "topic": "Intervals",
+    "link": "https://leetcode.com/problems/insert-interval/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n) \u2014 one pass, three phases: before, overlap, after\n\n### Counter Questions They'll Ask\n- What if new interval doesn't overlap with any? \u2192 Insert at correct position\n- What if new interval swallows all existing? \u2192 Single merged interval remains\n- What about sorting? \u2192 Input is pre-sorted, insertion requires correct placement\n- What if input is not sorted? \u2192 Must sort first, then insert and merge\n- Merge all overlapping after insertion? \u2192 Handled in the same pass\n\n### Edge Cases\n- Empty intervals list \u2192 return `[newInterval]`\n- New interval before all \u2192 prepend\n- New interval after all \u2192 append\n- New interval overlaps all \u2192 single merged interval\n- Exact boundary overlap e.g. `[1,3]` and `[3,5]` \u2192 merge to `[1,5]`\n\n### Follow-ups on Your Own Solution\n- Three-phase logic: add all intervals ending before newInterval starts, merge overlapping, add remaining\n- Overlap condition: `intervals[i].start <= newInterval.end`\n- Merge: `newInterval.start = min(...)`, `newInterval.end = max(...)`\n\n### The Real Trap Question\n*\"Minimum number of intervals to remove to make rest non-overlapping.\"* \u2192 LC 435. Sort by end time. Greedy: keep interval ending earliest. Count removals. Same as finding max non-overlapping intervals.\n\n---"
+  },
+  {
+    "id": 92,
+    "name": "Merge Intervals",
+    "topic": "Intervals",
+    "link": "https://leetcode.com/problems/merge-intervals/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log n) \u2014 sort by start, one-pass merge\n\n### Counter Questions They'll Ask\n- Why sort by start? \u2192 Brings overlapping intervals together\n- Sort by start or end? \u2192 Start \u2014 simplifies overlap detection\n- What if sorted already? \u2192 O(n) merge without sort\n- Meeting rooms problem? \u2192 LC 252. Same approach \u2014 sorted intervals, check no overlap\n- Minimum meeting rooms? \u2192 LC 253. Min-heap tracking end times, count concurrent meetings\n\n### Edge Cases\n- Single interval \u2192 return as-is\n- No overlaps \u2192 return original sorted\n- All intervals identical \u2192 return one copy\n- One interval contains another e.g. `[1,10]` and `[2,5]` \u2192 `[1,10]`\n- Touching intervals `[1,2]` and `[2,3]` \u2192 merge to `[1,3]`\n\n### Follow-ups on Your Own Solution\n- After sorting, merge: if `current.start <= last.end`, extend `last.end = max(last.end, current.end)`\n- Start with first interval in result list, compare each subsequent\n- Time: O(n log n) dominated by sort; O(n) for merge pass\n\n### The Real Trap Question\n*\"Minimum number of meeting rooms required.\"* \u2192 LC 253. Sort starts and ends separately. Two pointer: advance start or end pointer based on which is smaller. Track active meetings count.\n\n---"
+  },
+  {
+    "id": 93,
+    "name": "Non-overlapping Intervals",
+    "topic": "Intervals",
+    "link": "https://leetcode.com/problems/non-overlapping-intervals/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log n) \u2014 sort by end time, greedy keep earliest ending\n\n### Counter Questions They'll Ask\n- Why sort by end time, not start? \u2192 Greedy: keeping interval ending earliest leaves most room for future intervals\n- What does \"minimum removals\" equal? \u2192 n minus maximum non-overlapping intervals kept\n- Is this similar to Activity Selection Problem? \u2192 Identical. Classic greedy problem.\n- What if you sort by start? \u2192 Doesn't give optimal greedy \u2014 can't prove correctness\n- What about equal end times? \u2192 Either order fine within same end time\n\n### Edge Cases\n- No overlaps \u2192 remove 0\n- All same interval \u2192 keep 1, remove n-1\n- All overlapping in chain \u2192 keep 1, remove n-1\n- Single interval \u2192 keep it, remove 0\n- Touching intervals \u2014 clarify if they count as overlapping (usually they don't)\n\n### Follow-ups on Your Own Solution\n- Track `end` of last kept interval. If current start >= end, keep it (update end). Else remove (increment count).\n- `if (intervals[i][0] < end) count++; else end = intervals[i][1]`\n- Prove greedy: exchange argument \u2014 swapping a later-ending kept interval with earlier-ending never worsens result\n\n### The Real Trap Question\n*\"Minimum number of arrows to burst all balloons.\"* \u2192 LC 452. Balloons as intervals. Greedy: sort by end, arrow at end of first balloon bursts all overlapping. Same as max non-overlapping count.\n\n---"
+  },
+  {
+    "id": 94,
+    "name": "Meeting Rooms",
+    "topic": "Intervals",
+    "link": "https://leetcode.com/problems/meeting-rooms/",
+    "diff": "medium",
+    "article": "**Optimal:** O(n log n) \u2014 sort by start, check adjacent overlaps\n\n### Counter Questions They'll Ask\n- What's the condition for overlap? \u2192 `intervals[i].start < intervals[i-1].end` (after sorting)\n- What if touching? \u2192 Usually not a conflict if start equals end \u2014 clarify\n- Minimum meeting rooms needed? \u2192 LC 253. Different \u2014 count max concurrent meetings\n- Online scheduling \u2014 can you attend given existing schedule? \u2192 Check if new interval overlaps any existing\n- Meeting rooms III? \u2192 Most complex variant \u2014 assign rooms, simulate scheduling\n\n### Edge Cases\n- Empty schedule \u2192 `true` (can attend all)\n- Single meeting \u2192 `true`\n- Two meetings same time \u2192 `false`\n- Two meetings back-to-back \u2192 `true` (start of second == end of first)\n- All meetings at different times \u2192 `true`\n\n### Follow-ups on Your Own Solution\n- Sort by start time first\n- Check: for each i > 0, if `intervals[i][0] < intervals[i-1][1]` \u2192 overlap \u2192 return false\n- Two-pointer approach: sorted starts and ends arrays\n\n### The Real Trap Question\n*\"Minimum number of meeting rooms.\"* \u2192 LC 253. Sort starts and ends. Two pointers: if next start < next end, need new room (rooms++, advance start); else room freed (advance end). O(n log n).\n\n---\n\n# CATEGORY 14: MATH & GEOMETRY\n\n---"
+  },
+  {
+    "id": 95,
+    "name": "Rotate Image",
+    "topic": "Math & Geometry",
+    "link": "https://leetcode.com/problems/rotate-image/",
+    "diff": "hard",
+    "article": "**Optimal:** O(n\u00b2) time, O(1) space \u2014 transpose then reverse each row\n\n### Counter Questions They'll Ask\n- What's the mathematical transformation? \u2192 `(i,j) \u2192 (j, n-1-i)` for 90\u00b0 clockwise\n- Can you do it in O(1) space? \u2192 Yes: transpose + reverse rows\n- Counter-clockwise rotation? \u2192 Reverse rows first, then transpose\n- 180\u00b0 rotation? \u2192 Two 90\u00b0 rotations, or reverse rows + reverse columns\n- Non-square matrix? \u2192 Can't do in-place for n\u00d7m, need extra space\n\n### Edge Cases\n- 1\u00d71 matrix \u2192 no change\n- 2\u00d72 matrix \u2192 4-element rotation\n- Even vs odd n \u2192 same algorithm handles both\n- All same elements \u2192 output same as input\n\n### Follow-ups on Your Own Solution\n- Step 1: Transpose \u2014 `matrix[i][j] \u2194 matrix[j][i]` for j > i\n- Step 2: Reverse each row \u2014 `matrix[i][j] \u2194 matrix[i][n-1-j]`\n- Prove correctness: after transpose, (i,j) is at (j,i). After row reverse, (j,i) goes to (j,n-1-i). That's correct 90\u00b0 clockwise.\n\n### The Real Trap Question\n*\"Rotate a rectangular m\u00d7n matrix 90\u00b0.\"* \u2192 Can't do in-place. Need O(m*n) space. New matrix dimensions are n\u00d7m. `result[j][m-1-i] = original[i][j]`.\n\n---"
+  },
+  {
+    "id": 96,
+    "name": "Spiral Matrix",
+    "topic": "Math & Geometry",
+    "link": "https://leetcode.com/problems/spiral-matrix/",
+    "diff": "hard",
+    "article": "**Optimal:** O(m*n) \u2014 boundary shrinking (top, bottom, left, right pointers)\n\n### Counter Questions They'll Ask\n- How do you handle the center element for odd-dimension matrices? \u2192 Boundary conditions handle it naturally\n- What if matrix is a single row or column? \u2192 Boundary conditions handle\n- Spiral Matrix II \u2014 fill spiral with numbers 1 to n\u00b2? \u2192 LC 59. Same approach but write instead of read\n- Counter-clockwise spiral? \u2192 Change direction order: left\u2192down\u2192right\u2192up\n- Return spiral as stream? \u2192 Same algorithm, yield elements\n\n### Edge Cases\n- Empty matrix \u2192 empty list\n- Single element \u2192 `[element]`\n- Single row \u2192 just that row\n- Single column \u2192 just that column (traversed top to bottom)\n- 2\u00d72 matrix \u2192 go right, down, left, up\n\n### Follow-ups on Your Own Solution\n- Four boundaries: `top, bottom, left, right`. After each direction, shrink appropriate boundary.\n- Check `top <= bottom` and `left <= right` before each direction pass\n- After going right: `top++`. After going down: `right--`. After going left: `bottom--`. After going up: `left++`.\n\n### The Real Trap Question\n*\"Generate spiral matrix order for given n\u00d7n.\"* \u2192 LC 59. Same boundary approach but assign `num++` at each position instead of reading. Initialize `num = 1`.\n\n---"
+  },
+  {
+    "id": 97,
+    "name": "Set Matrix Zeroes",
+    "topic": "Math & Geometry",
+    "link": "https://leetcode.com/problems/set-matrix-zeroes/",
+    "diff": "medium",
+    "article": "**Optimal:** O(m*n) time, O(1) space \u2014 use first row and column as markers\n\n### Counter Questions They'll Ask\n- Naive O(m*n) space approach? \u2192 Copy matrix or use separate boolean arrays for rows/cols\n- O(m+n) space? \u2192 Two boolean arrays: `zeroRows[m]` and `zeroCols[n]`\n- O(1) space? \u2192 Use matrix's first row and first column as markers \u2014 but must handle them carefully\n- Does marking order matter? \u2192 Yes \u2014 process first row/col last to avoid overwriting\n- What if first row or first column has a zero? \u2192 Track with two boolean variables\n\n### Edge Cases\n- No zeros \u2192 matrix unchanged\n- Single cell zero \u2192 zero entire row and column\n- Entire matrix zeros \u2192 stays all zeros\n- First row has zero \u2192 whole first row must be zeroed\n- Zero at (0,0) \u2192 both first row and column markers affected\n\n### Follow-ups on Your Own Solution\n- Check if first row/col has any zero before using them as markers\n- Pass 1: mark first row/col based on zeros in rest of matrix\n- Pass 2: zero out rows/cols based on first row/col markers\n- Pass 3: zero first row/col themselves if needed\n\n### The Real Trap Question\n*\"What if you need to set matrix to 1s instead of 0s wherever a 1 exists in original?\"* \u2192 Flood fill / spreading \u2014 different problem, BFS/DFS based.\n\n---"
+  },
+  {
+    "id": 98,
+    "name": "Happy Number",
+    "topic": "Math & Geometry",
+    "link": "https://leetcode.com/problems/happy-number/",
+    "diff": "easy",
+    "article": "**Optimal:** O(log n) per step, terminates \u2014 Floyd's cycle detection or HashSet\n\n### Counter Questions They'll Ask\n- Why Floyd's cycle detection? \u2192 Either reaches 1 (happy) or enters a cycle (not happy)\n- Can you prove it always terminates? \u2192 For any n, digit sum\u00b2 reduces number eventually to <1000, then cycles within small numbers\n- What cycle do unhappy numbers enter? \u2192 Always cycle through 4 \u2192 16 \u2192 37 \u2192 58 \u2192 89 \u2192 145 \u2192 42 \u2192 20 \u2192 4\n- HashSet vs Floyd's? \u2192 HashSet is simpler to code, Floyd's is O(1) space\n- What base other than 10? \u2192 Replace digit extraction with chosen base\n\n### Edge Cases\n- n = 1 \u2192 `true`\n- n = 0 \u2192 depends on definition, usually not in valid range\n- Very large n \u2192 reduces quickly via digit squaring\n- Single digit numbers: 1\u2192happy, 2\u2192not, 3\u2192not, 4\u2192not, 7\u2192happy\n\n### Follow-ups on Your Own Solution\n- Digit square sum: `while (n > 0) { d = n%10; sum += d*d; n /= 10 }`\n- Floyd's: slow does one step, fast does two steps per iteration\n- If `slow == fast == 1`, happy. If `slow == fast != 1`, cycle, not happy.\n\n### The Real Trap Question\n*\"What's the set of all numbers that eventually become happy?\"* \u2192 The happy numbers are a well-known set. Not a coding question \u2014 math question. Can generate by running the algorithm on 1..n.\n\n---"
+  },
+  {
+    "id": 99,
+    "name": "Plus One",
+    "topic": "Math & Geometry",
+    "link": "https://leetcode.com/problems/plus-one/",
+    "diff": "easy",
+    "article": "**Optimal:** O(n) \u2014 iterate from right, handle carry\n\n### Counter Questions They'll Ask\n- What if array is `[9,9,9]`? \u2192 Carry propagates all the way, need new array `[1,0,0,0]`\n- Can you do it in-place? \u2192 Usually need extra space for the `[9,9,9]` \u2192 `[1,0,0,0]` case\n- What about minus one? \u2192 Start from right, decrement, borrow from left\n- Add arbitrary number k? \u2192 Extend carry logic\n- What if it represents a negative number? \u2192 Clarify representation\n\n### Edge Cases\n- `[9]` \u2192 `[1,0]`\n- `[9,9,9]` \u2192 `[1,0,0,0]`\n- `[1,2,3]` \u2192 `[1,2,4]`\n- `[1,9]` \u2192 `[2,0]`\n- `[0]` \u2192 `[1]`\n\n### Follow-ups on Your Own Solution\n- Iterate from end: if `digit < 9`, increment and return. If `digit == 9`, set to 0, continue.\n- If loop completes (all nines), create new array of size n+1, set first element to 1.\n- O(n) time, O(n) space for worst case (all nines)\n\n### The Real Trap Question\n*\"Add two numbers represented as arrays.\"* \u2192 Similar carry logic, but from right of both arrays simultaneously. Handle different lengths. Same as LC 2 but arrays instead of linked lists.\n\n---"
+  },
+  {
+    "id": 100,
+    "name": "Pow(x, n)",
+    "topic": "Math & Geometry",
+    "link": "https://leetcode.com/problems/powx-n/",
+    "diff": "easy",
+    "article": "**Optimal:** O(log n) \u2014 fast exponentiation (exponentiation by squaring)\n\n### Counter Questions They'll Ask\n- What if n is negative? \u2192 `pow(x, -n) = 1 / pow(x, n)`\n- What if n is Integer.MIN_VALUE? \u2192 `-Integer.MIN_VALUE` overflows int \u2192 use long\n- Iterative vs recursive? \u2192 Both O(log n). Iterative avoids stack overflow for very large n.\n- What if x is 0 and n is 0? \u2192 Mathematically undefined; most problems define `0^0 = 1`\n- What about modular exponentiation? \u2192 Same algorithm, apply `% mod` at each multiplication\n\n### Edge Cases\n- `x = 1` \u2192 always 1\n- `x = -1`, even n \u2192 1; odd n \u2192 -1\n- `n = 0` \u2192 1 (by convention)\n- `n = 1` \u2192 x\n- `n = Integer.MIN_VALUE` \u2192 must convert to long before negating\n\n### Follow-ups on Your Own Solution\n- If n is even: `pow(x, n) = pow(x*x, n/2)`\n- If n is odd: `pow(x, n) = x * pow(x*x, n/2)`\n- Iterative: use bit manipulation on n, accumulate result\n\n### The Real Trap Question\n*\"Matrix exponentiation \u2014 raise a 2\u00d72 matrix to the nth power.\"* \u2192 Same fast exponentiation algorithm, but multiplication is matrix multiplication. Used for O(log n) Fibonacci computation.\n\n---\n\n*End of Blind 75 Interview Deep Dive Guide*\n*Total: 100 problems covered across 14 categories*"
+  }
+]
