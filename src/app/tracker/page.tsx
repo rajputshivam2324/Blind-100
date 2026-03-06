@@ -26,17 +26,34 @@ export default function TrackerPage() {
     }
   }, [status, router]);
 
-  // Load progress from localStorage
+  // Load progress from API
   useEffect(() => {
-    const saved = localStorage.getItem('blind100-progress');
-    if (saved) {
-      setSolved(new Set(JSON.parse(saved)));
-    }
-  }, []);
+    if (status !== 'authenticated') return;
 
-  // Save progress to localStorage
-  const saveProgress = (newSolved: Set<number>) => {
-    localStorage.setItem('blind100-progress', JSON.stringify([...newSolved]));
+    fetch('/api/progress', { cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch');
+        return res.json();
+      })
+      .then(data => {
+        if (data.solved && Array.isArray(data.solved)) {
+          setSolved(new Set(data.solved));
+        }
+      })
+      .catch(err => console.error("Error loading progress:", err));
+  }, [status]);
+
+  // Save progress via API
+  const saveProgress = async (problemId: number, isSolved: boolean) => {
+    try {
+      await fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ problemId, solved: isSolved })
+      });
+    } catch (err) {
+      console.error("Error saving progress:", err);
+    }
   };
 
   // Filter problems
@@ -76,13 +93,16 @@ export default function TrackerPage() {
   // Toggle solved
   const toggleSolved = (id: number) => {
     const newSolved = new Set(solved);
-    if (newSolved.has(id)) {
-      newSolved.delete(id);
-    } else {
+    const willSolve = !newSolved.has(id);
+
+    if (willSolve) {
       newSolved.add(id);
+    } else {
+      newSolved.delete(id);
     }
+
     setSolved(newSolved);
-    saveProgress(newSolved);
+    saveProgress(id, willSolve);
   };
 
   if (status === 'loading' || status === 'unauthenticated') {
