@@ -14,27 +14,7 @@ import CompanyFilters from '@/components/CompanyFilters';
 import CompanyTable from '@/components/CompanyTable';
 import Toast from '@/components/Toast';
 
-// localStorage key for persisting progress
-const STORAGE_KEY = 'blind100_solved';
-
-function loadLocalProgress(): Set<number> {
-  if (typeof window === 'undefined') return new Set();
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return new Set(parsed);
-    }
-  } catch { /* corrupted data — start fresh */ }
-  return new Set();
-}
-
-function saveLocalProgress(solved: Set<number>) {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...solved]));
-  } catch { /* storage full — silently fail */ }
-}
+// No local storage fallback - relies on Cloudflare D1
 
 // Expand ViewMode to include applied_ai
 type ExtendedViewMode = ViewMode | 'applied_ai';
@@ -51,7 +31,7 @@ export default function TrackerPage() {
   const [solved, setSolved] = useState<Set<number>>(new Set());
   const [selectedProblem, setSelectedProblem] = useState<Problem | null>(null);
   const [toastMessage, setToastMessage] = useState('');
-  const hasMergedRef = useRef(false);
+  const hasLoadedRef = useRef(false);
 
   // Company-wise state
   const [companyData, setCompanyData] = useState<CompanyData | null>(null);
@@ -60,36 +40,24 @@ export default function TrackerPage() {
   const [companyDifficulty, setCompanyDifficulty] = useState<CompanyDifficulty>('all');
   const [companyQuery, setCompanyQuery] = useState('');
 
-  // Step 1: Load from localStorage on mount (instant, no network)
+  // If authenticated, fetch progress from API
   useEffect(() => {
-    const local = loadLocalProgress();
-    if (local.size > 0) {
-      setSolved(local);
-    }
-  }, []);
+    if (status !== 'authenticated' || hasLoadedRef.current) return;
+    hasLoadedRef.current = true;
 
-  // Step 2: If authenticated, fetch from API and merge with localStorage
-  useEffect(() => {
-    if (status !== 'authenticated' || hasMergedRef.current) return;
-    hasMergedRef.current = true;
-
-    const mergeProgress = async () => {
+    const loadProgress = async () => {
       try {
         const res = await fetch('/api/progress', { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
         if (data.solved && Array.isArray(data.solved)) {
-          setSolved(prev => {
-            const merged = new Set([...prev, ...data.solved]);
-            saveLocalProgress(merged);
-            return merged;
-          });
+          setSolved(new Set(data.solved));
         }
       } catch {
-        // DB not configured — local progress still works
+        // DB not configured or offline
       }
     };
-    mergeProgress();
+    loadProgress();
   }, [status]);
 
   // Lazy load company data when switching to company mode
@@ -212,22 +180,19 @@ export default function TrackerPage() {
   }, [solved]);
 
   const toggleSolved = useCallback((id: number) => {
+    if (status !== 'authenticated') {
+      setToastMessage('Sign in to track your progress');
+      setTimeout(() => setToastMessage(''), 4000);
+      return;
+    }
+
     setSolved(prev => {
       const next = new Set(prev);
       const willSolve = !next.has(id);
       if (willSolve) next.add(id); else next.delete(id);
 
-      // Always save to localStorage
-      saveLocalProgress(next);
-
-      // Sync to API if authenticated
+      // Sync to API
       saveProgress(id, willSolve);
-
-      // Show toast for unauthenticated users (only occasionally, not every toggle)
-      if (status !== 'authenticated' && next.size === 1) {
-        setToastMessage('Sign in to sync progress across devices');
-        setTimeout(() => setToastMessage(''), 4000);
-      }
 
       return next;
     });
@@ -256,7 +221,7 @@ export default function TrackerPage() {
           <div className="auth-banner">
             <div className="auth-banner-content">
               <span className="auth-banner-icon">◈</span>
-              <p>Your progress is saved locally. <button className="auth-banner-link" onClick={() => signIn('google')}>Sign in</button> to sync across devices.</p>
+              <p><button className="auth-banner-link" onClick={() => signIn('google')}>Sign in</button> to track your progress across devices.</p>
             </div>
           </div>
         )}
