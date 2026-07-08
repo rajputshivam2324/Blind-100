@@ -7,14 +7,25 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
     try {
         const session = await auth();
-        if (!session?.user?.id) {
+        if (!session?.user?.email) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
         const db = await getDB();
+        
+        // Find or create user
+        let user = await db.prepare('SELECT id FROM users WHERE email = ?').bind(session.user.email).first();
+        if (!user) {
+            const newId = crypto.randomUUID();
+            await db.prepare(
+                `INSERT INTO users (id, email, name, avatar_url) VALUES (?, ?, ?, ?)`
+            ).bind(newId, session.user.email, session.user.name || null, session.user.image || null).run();
+            user = { id: newId };
+        }
+
         const { results } = await db
             .prepare(`SELECT problem_id FROM progress WHERE user_id = ? AND solved = 1`)
-            .bind(session.user.id)
+            .bind(user.id)
             .all();
 
         const solvedIds = results.map((row: any) => row.problem_id);
@@ -28,7 +39,7 @@ export async function GET() {
 export async function POST(req: Request) {
     try {
         const session = await auth();
-        if (!session?.user?.id) {
+        if (!session?.user?.email) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
@@ -38,6 +49,16 @@ export async function POST(req: Request) {
         }
 
         const db = await getDB();
+        
+        // Find or create user
+        let user = await db.prepare('SELECT id FROM users WHERE email = ?').bind(session.user.email).first();
+        if (!user) {
+            const newId = crypto.randomUUID();
+            await db.prepare(
+                `INSERT INTO users (id, email, name, avatar_url) VALUES (?, ?, ?, ?)`
+            ).bind(newId, session.user.email, session.user.name || null, session.user.image || null).run();
+            user = { id: newId };
+        }
 
         if (solved) {
             await db.prepare(
@@ -46,13 +67,13 @@ export async function POST(req: Request) {
          ON CONFLICT(user_id, problem_id) DO UPDATE SET
            solved = 1,
            solved_at = CURRENT_TIMESTAMP`
-            ).bind(session.user.id, problemId).run();
+            ).bind(user.id, problemId).run();
         } else {
             await db.prepare(
                 `UPDATE progress
          SET solved = 0
          WHERE user_id = ? AND problem_id = ?`
-            ).bind(session.user.id, problemId).run();
+            ).bind(user.id, problemId).run();
         }
 
         return NextResponse.json({ success: true });
