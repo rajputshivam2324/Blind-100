@@ -50,39 +50,8 @@ wrangler d1 execute blind100 --local --file=./schema.sql
 npm run deploy
 ```
 
-## Project Structure
 
-```
-blind100/
-├── src/
-│   ├── app/
-│   │   ├── page.tsx              # Landing page
-│   │   ├── tracker/page.tsx      # Problem tracker
-│   │   ├── api/auth/             # NextAuth routes
-│   │   ├── layout.tsx            # Root layout
-│   │   └── globals.css           # Global styles
-│   ├── components/
-│   │   ├── Navbar.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Features.tsx
-│   │   ├── HowItWorks.tsx
-│   │   ├── AuthCta.tsx
-│   │   ├── Footer.tsx
-│   │   ├── ProgressRing.tsx
-│   │   ├── SearchFilters.tsx
-│   │   ├── ProblemTable.tsx
-│   │   ├── ArticleModal.tsx
-│   │   └── Toast.tsx
-│   ├── lib/
-│   │   ├── problems.ts           # Problem data + Vardaan links
-│   │   └── db.ts                 # Database utilities
-│   ├── types/
-│   │   └── index.ts
-│   └── problems.json             # 100 problems with articles
-├── .env.example
-├── next.config.ts
-└── package.json
-```
+
 
 ## Features
 

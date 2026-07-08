@@ -1,21 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap');
 @import "tailwindcss";
 
 :root {
-  --cream:    #F5EFE6;
-  --hazel:    #C8A97E;
-  --hazel-dk: #A07850;
-  --hazel-lt: #E8D5B8;
-  --hazel-xs: #F0E4CF;
-  --ink:      #1C1A18;
-  --ink-soft: #6B6360;
-  --ink-mute: #9C9390;
-  --white:    #FDFAF6;
-  --border:   #DDD0BC;
-  --easy:     #7FA67A;
-  --med:      #C8A97E;
-  --hard:     #C47A6A;
-  --radius:   12px;
+  --ink: #FFFFFF;
+  --ink-soft: rgba(255, 255, 255, 0.7);
+  --ink-mute: rgba(255, 255, 255, 0.4);
+  
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-light: rgba(255, 255, 255, 0.25);
+  
+  --shadow-light: rgba(255, 255, 255, 0.05);
+  --shadow-dark: rgba(0, 0, 0, 0.5);
+  
+  --nm-glass-out: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  --nm-glass-in: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+  --nm-glass-out-sm: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+  --nm-glass-out-hover: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+
+  --accent-blue: #90cdf4;
+  --accent-green: #48bb78;
+  
+  --easy: #48bb78;
+  --med: #ed8936;
+  --hard: #f56565;
+
+  --cream: #050a15;
+  --white: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.15);
+  --hazel-lt: rgba(255, 255, 255, 0.1);
+  --hazel: #2b6cb0;
+  --hazel-dk: #90cdf4;
+  --bg-color: #050a15;
+  
+  --radius: 20px;
+}
+
+body {
+  color: #FFFFFF;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
 }
 
 * {
@@ -26,21 +51,17 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #050a15;
 }
 
-body {
-  background: var(--cream);
-  font-family: 'DM Sans', sans-serif;
-  color: var(--ink);
-  overflow-x: hidden;
-}
+/* Dark theme global body removed duplicate */
 
 .font-display {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
 }
 
 .font-mono {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), 'DM Mono', monospace;
 }
 
 /* Animations */
@@ -88,65 +109,8 @@ body {
   border-radius: 10px;
 }
 
-/* Toast */
-.toast {
-  position: fixed;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%) translateY(16px);
-  background: var(--ink);
-  color: var(--cream);
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  padding: 11px 24px;
-  border-radius: 40px;
-  opacity: 0;
-  transition: all 0.3s;
-  pointer-events: none;
-  z-index: 99;
-  white-space: nowrap;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Modal overlay */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(28, 26, 24, 0.6);
-  backdrop-filter: blur(4px);
-  z-index: 100;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.modal-overlay.show {
-  opacity: 1;
-}
-
-/* Article modal */
-.article-modal {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  max-width: 600px;
-  background: var(--white);
-  z-index: 101;
-  transform: translateX(100%);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow-y: auto;
-}
-
-.article-modal.show {
-  transform: translateX(0);
-}
-
 /* Progress ring */
 .progress-ring-circle {
   transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
+

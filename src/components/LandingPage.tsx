@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import Features from '@/components/Features';
 import HowItWorks from '@/components/HowItWorks';
 import AuthCta from '@/components/AuthCta';
 import Footer from '@/components/Footer';
@@ -33,55 +32,45 @@ export default function LandingPage() {
       <Navbar />
       <main>
         <Hero />
-
-        <div className="section-divider">
-          <span className="divider-line"></span>
-          <span className="divider-text">What you get</span>
-          <span className="divider-line"></span>
-        </div>
-
-        <Features />
-
-        <div className="section-divider">
-          <span className="divider-line"></span>
-          <span className="divider-text">How it works</span>
-          <span className="divider-line"></span>
-        </div>
-
         <HowItWorks />
-        <AuthCta />
+
+        <div className="bottom-journey">
+          <div className="bottom-bg"></div>
+          <div className="bottom-overlay"></div>
+          <AuthCta />
+          <Footer />
+        </div>
       </main>
-      <Footer />
 
       <style jsx>{`
-        .section-divider {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-          padding: 0 48px;
-          margin: 0;
+        main {
+          background-color: #050a15;
         }
 
-        .divider-line {
-          flex: 1;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, var(--border), transparent);
+        .bottom-journey {
+          position: relative;
+          overflow: hidden;
+          z-index: 1;
         }
 
-        .divider-text {
-          font-family: 'DM Mono', monospace;
-          font-size: 11px;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
-          color: var(--ink-mute);
-          white-space: nowrap;
-          padding: 0 10px;
+        .bottom-bg {
+          position: absolute;
+          top: -10%; left: -10%; right: -10%; bottom: -10%;
+          background: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=100&w=3000&auto=format&fit=crop') center/cover no-repeat;
+          z-index: -2;
+          animation: slowPanBot 50s ease-in-out infinite alternate;
         }
 
-        @media (max-width: 768px) {
-          .section-divider {
-            padding: 0 24px;
-          }
+        .bottom-overlay {
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background: linear-gradient(to bottom, rgba(5, 10, 21, 0.3), rgba(5, 10, 21, 0.7));
+          z-index: -1;
+        }
+
+        @keyframes slowPanBot {
+          from { transform: scale(1) translate(0, 0); }
+          to { transform: scale(1.08) translate(-1%, 1%); }
         }
       `}</style>
     </>

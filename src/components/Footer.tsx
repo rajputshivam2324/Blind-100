@@ -14,9 +14,9 @@ export default function Footer() {
 
       <style jsx>{`
         .footer {
-          background: var(--white);
-          border-top: 1px solid rgba(221, 208, 188, 0.5);
-          padding: 24px;
+          background: transparent;
+          border-top: 1px solid var(--glass-border);
+          padding: 32px 24px;
         }
 
         .footer-container {
@@ -29,27 +29,29 @@ export default function Footer() {
 
         .footer-logo {
           font-family: 'Playfair Display', serif;
-          font-size: 16px;
-          font-weight: 400;
-          color: var(--ink);
+          font-size: 18px;
+          font-weight: 700;
+          color: #ffffff;
           text-decoration: none;
           display: flex;
           align-items: center;
-          gap: 8px;
-          letter-spacing: -0.3px;
+          gap: 10px;
+          letter-spacing: 0.5px;
+          text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
         .logo-diamond {
           width: 8px;
           height: 8px;
-          background: var(--hazel);
+          background: #90cdf4;
           transform: rotate(45deg);
           flex-shrink: 0;
+          box-shadow: 0 0 10px rgba(144, 205, 244, 0.6);
         }
 
         .footer-logo em {
           font-style: italic;
-          color: var(--hazel-dk);
+          color: rgba(255, 255, 255, 0.7);
         }
       `}</style>
     </footer>

@@ -1,0 +1,1521 @@
+[
+  {
+    "id": 1001,
+    "name": "How does Self-Attention scale in terms of memory and computational complexity as context window size increases?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1002,
+    "name": "What is the mathematical difference between Multi-Head Attention (MHA), Multi-Query Attention (MQA), and Grouped-Query Attention (GQA)?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1003,
+    "name": "Explain the exact mechanism of KV Caching. How do you calculate the memory footprint of a KV Cache for a given batch size, model parameter count, and sequence length?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1004,
+    "name": "What is FlashAttention (v1, v2, & v3), and how does it leverage GPU SRAM tiling to bypass global memory bandwidth bottlenecks?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1005,
+    "name": "How do Rotary Position Embeddings (RoPE) mathematically enable relative distance representation? How does this compare to absolute sinusoidal position embeddings?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1006,
+    "name": "Explain YaRN and RoPE-scaling. How do they modify the base frequency parameter ($\\theta$) to extrapolate context windows?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1007,
+    "name": "What is Speculative Decoding? Under what conditions (e.g., draft model choice, target model size, task type) does it fail to provide a speedup?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1008,
+    "name": "Explain the difference between Post-Training Quantization (PTQ) and Quantization-Aware Fine-Tuning (QAT).",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1009,
+    "name": "Deep dive into AWQ (Activation-aware Weight Quantization) vs. GPTQ. Why is AWQ less prone to regression on smaller models (e.g., 8B/7B)?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1010,
+    "name": "How does FP8 (Float 8) training and inference work compared to FP16 and BF16? What are the scale factors involved?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1011,
+    "name": "What is Mixture of Experts (MoE)? Explain the function of the routing network, gate-biases, and why MoE models are memory-bound but computationally sparse.",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1012,
+    "name": "Explain the difference between dense MoE (where routing uses top-K experts) and sparse MoE. How do you balance expert load to avoid routing collapse?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1013,
+    "name": "How does LoRA (Low-Rank Adaptation) work? What is the mathematical meaning of the rank ($r$) parameter and scaling parameter ($\\alpha$)?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1014,
+    "name": "What are the key architectural differences between QLoRA and standard LoRA?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1015,
+    "name": "Explain prefix-tuning, prompt-tuning, and parameter-efficient fine-tuning (PEFT).",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1016,
+    "name": "How does DPO (Direct Preference Optimization) bypass the need for a separate reward model training step in RLHF?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1017,
+    "name": "What is KTO (Kahneman-Tversky Optimization) and how does it compare to DPO and PPO?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1018,
+    "name": "Explain the mathematical loss functions of PPO vs. DPO.",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1019,
+    "name": "What is the role of the KL-divergence penalty term in RLHF reward alignment?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1020,
+    "name": "Why do decoder-only architectures dominate generative tasks while encoder-decoder structures are preferred for translation?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1021,
+    "name": "What is the \"softmax bottleneck\" in language modeling?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1022,
+    "name": "How do you identify if a model's generation issue is caused by tokenization limitations (e.g., handling non-English text or numbers)?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1023,
+    "name": "What is Byte-Pair Encoding (BPE) and WordPiece tokenization? How does a model handle Out-of-Vocabulary (OOV) tokens?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1024,
+    "name": "How do you debug tokenization bias in multi-lingual search systems?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1025,
+    "name": "Explain the mathematical difference between greedy decoding, beam search, top-k, top-p (nucleus sampling), and temperature parameters.",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1026,
+    "name": "How does temperature affect the probability distribution of next-token logits mathematically?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1027,
+    "name": "Why does setting a high temperature with high top-p sometimes lead to repetitive loops?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1028,
+    "name": "What is logit bias, and how do you implement it at the API layer to restrict output choices?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1029,
+    "name": "How does contrastive search generation work compared to nucleus sampling?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1030,
+    "name": "Explain memory bandwidth vs. compute bandwidth bottleneck during the prefill vs. decode phases of LLM generation.",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1031,
+    "name": "Why does high batch size shift an LLM inference pipeline from memory-bound to compute-bound?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1032,
+    "name": "What is Tensor Parallelism (TP) vs. Pipeline Parallelism (PP) in distributed LLM training?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1033,
+    "name": "How does ZeRO (Zero Redundancy Optimizer) Stage 1, 2, and 3 partition model state across multiple GPUs?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1034,
+    "name": "What is the KV Cache compaction strategy? How do you implement streaming LLM context processing?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1035,
+    "name": "How does vLLM's PagedAttention work at the virtual-memory page table level to eliminate internal memory fragmentation?",
+    "topic": "Core LLM & Transformer Architecture",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1036,
+    "name": "What is the \"Lost in the Middle\" phenomenon, and how does context layout affect generator attention?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1037,
+    "name": "Explain the difference between Dense Passage Retrieval (DPR) and Sparse Retrieval (BM25). In what scenarios does dense retrieval fail catastrophically?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1038,
+    "name": "What is Reciprocal Rank Fusion (RRF)? Write down the formula and explain how it merges ranking scores from disparate retrieval systems.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1039,
+    "name": "How do you implement Semantic Chunking? Explain the sliding window threshold approach based on cosine distance of sentence embeddings.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1040,
+    "name": "Explain Parent-Child chunking (or Hierarchical chunking). Why is it superior to fixed-size chunking for code and financial reports?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1041,
+    "name": "What is a Cross-Encoder reranker, and why does it perform better than cosine similarity checks on raw Bi-Encoder embeddings?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1042,
+    "name": "Why can you not use a Cross-Encoder to query a database of 10 million vectors directly?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1043,
+    "name": "What is ColBERT (Contextualized Late Interaction)? How does its late interaction scoring mechanism differ from dense vector search?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1044,
+    "name": "How does HNSW (Hierarchical Navigable Small World) index graphs construct hierarchy? Compare its query latency and memory footprint to IVF-PQ.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1045,
+    "name": "Explain Product Quantization (PQ) and Scalar Quantization (SQ) in vector databases. What is the impact on precision, index size, and retrieval latency?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1046,
+    "name": "How do you design a vector search system that supports metadata filtering (pre-filtering vs. post-filtering vs. single-stage filtering)?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1047,
+    "name": "How do you handle document-level permissions (e.g., user A can access doc X, user B cannot) in an index with 10 million vector chunks?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1048,
+    "name": "What is Hybrid Search? How do you choose the scaling weights between sparse and dense scores dynamically?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1049,
+    "name": "Explain the \"cold start\" problem in RAG systems when indexing newly uploaded documents.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1050,
+    "name": "How do you design a RAG update pipeline that handles real-time updates (adds/deletes/modifications) without blocking query search paths?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1051,
+    "name": "What is GraphRAG? How does constructing a knowledge graph of entities and relations improve global summarization queries over standard vector search?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1052,
+    "name": "Compare vector retrieval against graph-traversal retrieval. When is a hybrid Graph-Vector strategy needed?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1053,
+    "name": "How do you handle PDF parsing when text is locked inside multi-column tables, scanned page images, or complex flowcharts?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1054,
+    "name": "What is layout-aware parsing? Compare the performance of OCR-based models (Tesseract, EasyOCR) vs. Vision-LLM parsers (Docling, Marker).",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1055,
+    "name": "How do you resolve chunk overlap boundary issues where a key pronoun is split from its subject?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1056,
+    "name": "Explain the concept of Query Expansion. How do you use an LLM (e.g., HyDE - Hypothetical Document Embeddings) to expand search queries?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1057,
+    "name": "What is Query Decomposition? How do you rewrite a multi-part query into discrete search execution steps?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1058,
+    "name": "How do you evaluate embedding model drift when updating your embedding library from one provider to another?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1059,
+    "name": "What is Vector Clustering (K-Means/IVF) and how does centroid selection affect search recall?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1060,
+    "name": "How does search precision change when querying high-dimensional embeddings (e.g., 3072 dimensions) vs. compressed embeddings?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1061,
+    "name": "How do you design a multi-hop query router that determines if a query needs information from multiple documents vs. a single source?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1062,
+    "name": "What is chunk-metadata alignment, and how do you prevent parent chunks from polluting vector search with boilerplate footer text?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1063,
+    "name": "How does embedding dimensional reduction (e.g., using Matryoshka Embeddings) work, and how does it save vector memory?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1064,
+    "name": "What is dense-to-sparse ranking calibration, and how do you normalize BM25 log-frequency scores to align with cosine similarity scales?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1065,
+    "name": "What is the impact of sliding context windows on chunk lookup latency, and how does it compare to parent chunk fetching?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1066,
+    "name": "How does a Hierarchical Document abstraction tree (like LlamaIndex Auto-merging retriever) navigate hierarchy dynamically?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1067,
+    "name": "Explain RAG Triad evaluations: Context Relevance, Groundedness, and Answer Relevance.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1068,
+    "name": "How do you handle multi-modal retrieval where queries search across text, charts, diagrams, and tables simultaneously?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1069,
+    "name": "What is semantic search drift? How do you monitor shift in embedding centroids over time?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1070,
+    "name": "How do you construct a dynamic RAG cache invalidation map that links document updates to stored query embeddings?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1071,
+    "name": "Explain how token-level RAG (like REPLUG) works by wrapping document generation around the LM decoder output distributions.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1072,
+    "name": "What are the key vector distance metrics (Cosine, L2, Inner Product)? When would you use Inner Product over Cosine?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1073,
+    "name": "What is the impact of vector indexing on write throughput? Explain how FAISS or Qdrant handles high-frequency inserts.",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1074,
+    "name": "How does Self-RAG work? How does the model output special control tokens (`[Retrieve]`, `[Utility]`) to guide its own retrieval loops?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1075,
+    "name": "Explain the concept of speculative RAG. How do draft retrieval chunks speed up document validation?",
+    "topic": "Advanced RAG & Retrieval",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1076,
+    "name": "What is the ReAct (Reasoning + Acting) loop pattern? How does it differ from a simple linear chain (Prompt-Chain)?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1077,
+    "name": "How does an LLM format a function call? Explain what happens at the token level when a model generates tool parameters.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1078,
+    "name": "How do you prevent an agent loop from entering infinite recursion when a tool repeatedly returns errors or empty states?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1079,
+    "name": "Explain the difference between state management in LangGraph (cyclic graphs) vs. LangChain (chains).",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1080,
+    "name": "What is the Plan-and-Solve agent pattern? In what scenarios is it preferred over dynamic step-by-step reasoning (ReAct)?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1081,
+    "name": "How do you implement asynchronous execution of tools in parallel when an agent determines that multiple API calls are independent?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1082,
+    "name": "Explain how semantic caching works at the tool execution level.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1083,
+    "name": "How do you handle state recovery and checkpointing for agents running multi-hour or multi-day asynchronous tasks?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1084,
+    "name": "What is the Human-in-the-Loop (HITL) pattern? How do you build a non-blocking pause-and-resume state engine for agent authorization?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1085,
+    "name": "How do you design an agent routing mechanism when it needs to choose between 100+ separate tools without exceeding model context limits?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1086,
+    "name": "What is the Tool RAG pattern? How does it help index and retrieve tool descriptions dynamically?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1087,
+    "name": "Contrast Single-Agent workflows with Multi-Agent systems. When is routing tasks between specialized agents superior to a single agent with 20 tools?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1088,
+    "name": "How do you prevent agents in a multi-agent system from contradicting each other or entering chat loops?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1089,
+    "name": "Explain the blackboard architecture in multi-agent orchestration.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1090,
+    "name": "What is Semantic Cache invalidation in agent memory? How does short-term memory differ from long-term memory in agent architectures?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1091,
+    "name": "How do you serialize and persist the conversational state of an agent using Redis or PostgreSQL?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1092,
+    "name": "How do you handle schema mismatches when an agent calls an external API tool that has changed its parameter types?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1093,
+    "name": "What is the impact of tool calling on token consumption? How do you optimize tool prompts to reduce prompt token costs?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1094,
+    "name": "How do you test agent systems deterministically when model outputs are probabilistic?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1095,
+    "name": "Explain the concept of AST-based tool execution. How do code interpreter sandboxes prevent security vulnerabilities?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1096,
+    "name": "What is the role of token budget exhaustion boundaries in long-running agent loops? How do you implement automated fallback routing?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1097,
+    "name": "How does a tool-parameter parser handle schema validation errors? Explain the loop used to prompt the LLM to correct its own JSON formatting.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1098,
+    "name": "Contrast orchestrator-worker architectures with choreographical state routing in multi-agent designs.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1099,
+    "name": "How do you ensure idempotent tool execution in agent loops when tools communicate with stateful transactional databases?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1100,
+    "name": "Explain how Tool-Calling routing works when an LLM needs to call multiple dependent tools (e.g., tool A output feeds tool B input).",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1101,
+    "name": "How do you implement a deadlock detection engine in multi-agent environments where agents wait on message queues?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1102,
+    "name": "Explain the mechanism of semantic cache routing for agents. How do you check if a sub-task has already been solved?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1103,
+    "name": "How do you construct an evaluation framework for tool calling accuracy? Explain the metrics for Tool Recall and Parameter Precision.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1104,
+    "name": "What is the impact of context truncation on agent memory? How do you implement dynamic sliding-window summarization of past steps?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1105,
+    "name": "How do you design an agent loop to run locally in a web browser using WebGPU and client-side models?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1106,
+    "name": "Explain the difference between short-term state memory, semantic memory, and episodic memory in agent architectures.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1107,
+    "name": "How do you implement a fallback routing logic when a critical third-party API tool fails or is rate-limited?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1108,
+    "name": "What is the role of state graph serialization in debuggers? How do you inspect and replay state history?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1109,
+    "name": "Explain how security boundaries are enforced between user tools, system tools, and third-party API tool execution threads.",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1110,
+    "name": "How do you write unit tests for agent tools to ensure their execution parameters remain backward compatible?",
+    "topic": "Agentic Workflows & Multi-Agent systems",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1111,
+    "name": "What is the difference between reference-based evaluations (ROUGE, BLEU, BERTScore) and reference-free evaluations (Faithfulness, Relevance)?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1112,
+    "name": "How does the LLM-as-a-Judge pattern work? Explain the biases it suffers from (position bias, length bias, self-bias) and how to mitigate them.",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1113,
+    "name": "What is a \"Golden Dataset\" in the context of LLM validation? How do you construct one programmatically for a specific domain?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1114,
+    "name": "How do you calculate Context Recall and Context Precision using LLM-as-a-Judge?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1115,
+    "name": "Explain the mathematical formula behind BERTScore and how it uses token embeddings to measure semantic overlap.",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1116,
+    "name": "How do you design a CI/CD automation pipeline that runs evaluation metrics on prompt changes before deployment?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1117,
+    "name": "What is semantic drift? How do you monitor production logs to detect when user query patterns deviate from the training/evaluation dataset?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1118,
+    "name": "How do you evaluate the cost-to-performance ratio when migrating an application from GPT-4o to a fine-tuned Llama-3-8B?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1119,
+    "name": "Explain A/B testing configurations for LLM applications. How do you run split tests on prompt templates without breaking user session state?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1120,
+    "name": "What is Guardrails verification? How do LlamaGuard or Guardrails AI validate inputs and outputs for toxic content, PII, or unsafe code?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1121,
+    "name": "How do you detect and prevent prompt injections (direct vs. indirect injection) in real-time streaming production?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1122,
+    "name": "Explain how to test RAG pipelines for hallucinations. How do you define a strict hallucination rate metric?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1123,
+    "name": "What is the G-Eval framework, and how does it use chain-of-thought grading templates to improve judge reliability?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1124,
+    "name": "How do you handle variance in LLM grading? How does temperature setting in the judge model affect the stability of evaluation scores?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1125,
+    "name": "Explain how user feed loops (thumbs up/down) are mapped back to downstream fine-tuning datasets.",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1126,
+    "name": "What is LLM tracing? How do tool traces (e.g., LangSmith, Phoenix, Arize) help locate which block in a 10-node agent graph failed?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1127,
+    "name": "How do you compute the semantic similarity of LLM outputs across prompt variations?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1128,
+    "name": "What is context leakage, and how do you test if private training/RAG data is discoverable via user prompting?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1129,
+    "name": "Explain LLM security vulnerabilities listed in OWASP Top 10 for LLM Applications.",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1130,
+    "name": "How do you evaluate model bias towards generating verbose answers? How do you enforce brevity metrics?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1131,
+    "name": "Explain G-Eval's chain-of-thought evaluation templates. How does it improve correlation with human judgment?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1132,
+    "name": "What is position bias in pairwise evaluation? How does swapping choices A and B affect judge output distribution?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1133,
+    "name": "Explain the difference between offline evaluation (golden datasets) and online evaluation (real-time feedback pipelines).",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1134,
+    "name": "How do you calculate Context Precision vs. Context Recall mathematically using LLM-as-a-Judge outputs?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1135,
+    "name": "What is the impact of temperature setting on judge model grading consistency?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1136,
+    "name": "Explain how to detect prompt injection attacks using low-cost classifiers like BERT or LlamaGuard.",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1137,
+    "name": "How do you implement a real-time semantic shift detector that compares incoming production prompts to evaluation datasets?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1138,
+    "name": "How do you benchmark prompt template updates to ensure new instructions do not trigger performance regressions on edge cases?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1139,
+    "name": "Explain the OWASP Top 10 vulnerabilities for LLM applications. What are the key defenses for direct vs. indirect prompt injections?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1140,
+    "name": "How do you build an automated prompt optimization evaluation harness (like DSPy) that selects few-shot examples?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1141,
+    "name": "What is context leakage, and how do you test if proprietary RAG contexts can be leaked via adversarial prompting?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1142,
+    "name": "How do you compute semantic similarity of LLM output text using SentenceTransformers?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1143,
+    "name": "Explain how to run distributed LLM evaluations across thousands of parallel test queries using serverless platforms (e.g., AWS Lambda).",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1144,
+    "name": "What are the differences between BLEU, ROUGE, and BERTScore? When should you use BERTScore over token-based overlap metrics?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1145,
+    "name": "How do you enforce structured JSON output schemas in LLM evaluations using libraries like Pydantic or Outlines?",
+    "topic": "Evaluations (Evals) & Quality Control (LLMOps)",
+    "diff": "medium",
+    "link": "#"
+  },
+  {
+    "id": 1146,
+    "name": "Write a Python script to compute cosine similarity between a query vector and a matrix of document vectors using raw NumPy (no vector DB libraries).",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1147,
+    "name": "Implement an asynchronous batching worker pool in Python that hits a rate-limited API, handles 429 errors using exponential backoff with jitter, and limits concurrent tasks.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1148,
+    "name": "Write a custom tokenizer parser that extracts structured variables (JSON data) nested inside arbitrary raw LLM text streams with partial/broken tags.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1149,
+    "name": "Implement a trie-based prefix tree structure in Python to perform high-speed keyword checking and filtering on user input prompts before routing.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1150,
+    "name": "Write a semantic cache middleware for FastAPI using an in-memory database, using cosine distance of embeddings to cache LLM outputs.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1151,
+    "name": "Design a custom python text chunker that parses code blocks (`def` blocks, class structures) using python's built-in AST library.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1152,
+    "name": "Write an evaluation function that parses two JSON outputs and calculates key semantic differences, detecting if critical nested arrays have changed order or values.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1153,
+    "name": "Implement a sliding-window token bucket algorithm to rate-limit users based on their active token consumption history.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1154,
+    "name": "Write a parser to strip markdown notation, URLs, and punctuation from LLM outputs to format them for raw text ingestion in classic search systems.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1155,
+    "name": "Implement Reciprocal Rank Fusion (RRF) in Python, merging two sorted lists of tuples containing document IDs and relevance scores.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1156,
+    "name": "Write an asynchronous queue processing system that ingests document uploads, chunks them, sends them to an embedding API, and stores them in batches.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1157,
+    "name": "Implement a local document search pipeline using BM25 scoring over a dictionary of pre-processed documents.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1158,
+    "name": "Write a thread-safe, local agent tool-registry class that allows dynamic decorator-based registration of tools with parameter validation.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1159,
+    "name": "Implement a memory buffer that automatically summarizes conversation history once the total token count exceeds a specified threshold.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1160,
+    "name": "Write a system-level parser that converts multi-level nested XML outputs from LLM calls into a clean, flat Pydantic schema.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1161,
+    "name": "Write a Python script to compute reciprocal rank fusion (RRF) on three ranked lists of document objects.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1162,
+    "name": "Implement a rate-limited API gateway client in Python using `asyncio` that retries on 429 status codes with exponential backoff and jitter.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1163,
+    "name": "Design a custom python text chunker that parses code blocks using Python's AST library, preserving class headers and decorators.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1164,
+    "name": "Write a semantic cache middleware for FastAPI using Redis and numpy to calculate cosine similarity.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1165,
+    "name": "Implement a sliding-window token bucket algorithm to rate-limit API calls based on token consumption.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1166,
+    "name": "Write an XML-to-Pydantic parser that extracts data from nested LLM tag responses.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1167,
+    "name": "Implement a local document search pipeline using BM25 scoring over a pre-indexed corpus.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1168,
+    "name": "Write a thread-safe tool registry class with decorator-based tool registration and parameter validation.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1169,
+    "name": "Implement a conversation memory buffer that automatically summarizes conversation history when token count exceeds a threshold.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1170,
+    "name": "Write a script to detect direct prompt injections using a simple bag-of-words or TF-IDF classifier.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1171,
+    "name": "Write an evaluation script that calculates context precision by checking if the rank of retrieved documents aligns with a golden set.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1172,
+    "name": "Implement a custom text-splitter that splits documents by semantic sentence changes based on embedding distance.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1173,
+    "name": "Write an asynchronous queue processing system that ingests document uploads, chunks them, and indexes them in a local vector database.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1174,
+    "name": "Implement a cosine similarity function in PyTorch that handles batches of queries against a matrix of document embeddings.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1175,
+    "name": "Write a JSON validator that fixes common LLM output formatting errors (like missing commas or trailing quotes) before parsing.",
+    "topic": "Live Coding Screen Challenges (45\u201360 Mins Tasks)",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1176,
+    "name": "**Autonomous Code Agent (Devin-like):** Design a system that accepts a Github issue URL, spawns a Docker container, runs tests, fixes the code, and creates a pull request.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1177,
+    "name": "**Enterprise Copilot API Gateway:** Design a proxy system that routes LLM calls dynamically across multiple cloud providers based on cost, latency, rate limits, and compliance restrictions.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1178,
+    "name": "**Real-time Video Search Engine:** Design a system that ingests millions of video streams, generates frame/audio embeddings, indexes them, and allows users to search timestamps using natural language.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1179,
+    "name": "**Context-Aware Code Search Engine:** Design an enterprise repository indexing search engine (like Grep/Sourcegraph) that updates vector representations of files on every commit.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1180,
+    "name": "**Multimodal Customer Support System:** Design a system that processes incoming user emails containing text, screenshots, and PDFs, triages priority, runs agent reasoning steps, and responds automatically.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1181,
+    "name": "**Low-Latency Conversational Voice Agent:** Design an audio-to-audio LLM streaming system (latency <500ms) that handles user interruptions, voice activity detection (VAD), and text-to-speech synchronization.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1182,
+    "name": "**Personalized Generative recommendation feed:** Design a news recommender system that generates customized summary feeds for users based on their reading history, current trends, and real-time interest profiles.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1183,
+    "name": "**LLM-Based Automated PDF Auditing Platform:** Design a system that processes 10,000-page financial audits, cross-references compliance clauses against state statutes, and generates compliance audits.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1184,
+    "name": "**Multi-Tenant Autonomous Email Outreach Swarm:** Design a SaaS marketing platform that manages thousands of concurrent agents sending personalized outbound emails, analyzing replies, and booking calendar meetings.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1185,
+    "name": "**Collaborative Agent IDE:** Design a real-time multiplayer coding editor that integrates agent assistants that read, write, and execute code in parallel with humans.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1186,
+    "name": "**Autonomous Web Scraping Engine:** Design an agent system that takes a target site description, navigates the page structure, overcomes popups, extracts data schemas, and runs continuous scrapers.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1187,
+    "name": "**AI-Powered Global Translation Pipeline:** Design a translation pipeline for a multi-national company that processes millions of customer documents, preserving complex layouts and domain-specific glossaries.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1188,
+    "name": "**Multi-Agent Coding Sandbox Orchestration:** Design an infrastructure system to spin up, manage, and tear down thousands of isolated container sandboxes for code execution tasks with latency <100ms.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1189,
+    "name": "**Real-Time Financial Agent (Stock Trading Bot):** Design an agentic system that monitors real-time market feeds, processes breaking news, executes trades based on user-defined portfolios, and handles fail-safes.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1190,
+    "name": "**Multimodal Clinical Medical Assisting Assistant:** Design an EHR AI system that listens to doctor-patient conversations, parses medical codes (ICD-10), updates medical records, and suggests prescriptions.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1191,
+    "name": "**Autonomous Personal Knowledge Graph Engine:** Design a system that parses user emails, chats, and calendar events in real-time, builds a knowledge graph, and answers complex queries.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1192,
+    "name": "**Enterprise API Gateway for Multi-Model LLM Routing:** Design a proxy system that routes LLM calls dynamically across multiple providers based on cost, latency, rate limits, and compliance.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1193,
+    "name": "**Real-time Speech-to-Speech Translation Pipeline:** Design a translation pipeline for live virtual meetings that translates speech in real-time (latency <1s), preserving voice tone.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1194,
+    "name": "**Multi-Agent Calendar Scheduler Agent:** Design a system where a user's calendar assistant coordinates with other users' assistants to find times and schedule events.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1195,
+    "name": "**Autonomous Market Research Agent Swarm:** Design a multi-agent system that continuously scrapes web sources, analyzes competitor pricing, compiles markdown reports, and updates dashboard metrics.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1196,
+    "name": "**Multimodal Customer Support System:** Design an enterprise support ticket system that handles incoming text, image attachments, and PDFs, routes them, and generates replies.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1197,
+    "name": "**AI-powered SQL Analyst:** Design a system that allows users to ask questions in natural language, converts queries to SQL, executes them, handles syntax errors, and returns charts.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1198,
+    "name": "**Low-Latency Conversational Voice Agent:** Design an audio-to-audio streaming system that handles user interruptions, voice activity detection, and speech synchronization.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1199,
+    "name": "**Personalized News Recommender Feed:** Design a news feed system that generates summaries for users based on reading history and trending topics.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1200,
+    "name": "**AI-powered Code Copilot Extension:** Design a IDE plugin backend that provides real-time line completions and code suggestions with context retrieval.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1201,
+    "name": "**Autonomous Web Scraper Swarm:** Design an agent system that takes a target site description, navigates the page structure, overcomes popups, extracts data, and runs continuous scrapers.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1202,
+    "name": "**Context-Aware Code Search Engine:** Design an enterprise repository indexing search engine that updates vector representations of files on every commit.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1203,
+    "name": "**Multi-Tenant Autonomous Email Outreach Swarm:** Design a SaaS marketing platform that manages concurrent agents sending outbound emails and booking calendar meetings.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1204,
+    "name": "**Collaborative Agent IDE:** Design a multiplayer coding editor that integrates agent assistants that read, write, and execute code in parallel with humans.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1205,
+    "name": "**Context-Aware Medical Records Copilot:** Design an EHR AI system that listens to doctor-patient conversations, parses medical codes, updates records, and suggests prescriptions.",
+    "topic": "AI System Design & Architecture Prompts",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1206,
+    "name": "**Prompt:** \"Build a semantic PDF parser and QA engine using FastAPI and a local vector index (like sqlite-vec). Focus on parent-child chunking, layouts, and evaluation scripts.\"",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1207,
+    "name": "**Prompt:** \"Create an autonomous research CLI agent using LangGraph. The agent must decompose a query, search the web using Exa or Tavily, compile a research report, and verify facts.\"",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1208,
+    "name": "**Prompt:** \"Write a Redis-backed semantic cache middleware for FastAPI. The code must prevent cache stampede using lock primitives and handle invalidation matrices.\"",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1209,
+    "name": "**Prompt:** \"Build an automated prompt optimization system (like DSPy). The application must ingest a few-shot dataset, compile pipeline prompts, run validations, and select the optimal configuration.\"",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1210,
+    "name": "**Prompt:** \"Design an agentic SQL client. The service must parse databases, write SQL, execute it, inspect syntax errors, self-correct, and format results into charts.\"",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1211,
+    "name": "**Take-Home Specification 1: Local PDF Parser & Multimodal Ingestion Pipeline:** Create a layout-aware PDF ingestion service using FastAPI, sqlite-vec, and a local layout model.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1212,
+    "name": "**Take-Home Specification 2: Autonomous Market Research Graph Agent:** Create a LangGraph-based research CLI tool that runs search queries and generates markdown tables.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1213,
+    "name": "**Take-Home Specification 3: Redis-Backed Semantic Cache Middleware:** Write a semantic cache middleware for FastAPI using Redis with vector similarity search.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1214,
+    "name": "**Take-Home Specification 4: Automated Prompt Selection and Optimization Engine:** Build an automated prompt optimization system that ingests a few-shot dataset and runs evaluations.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1215,
+    "name": "**Take-Home Specification 5: Agentic SQL Client with Self-Correction:** Design an agentic SQL client that parses databases, writes SQL, handles errors, and returns charts.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1216,
+    "name": "**Take-Home Specification 6: Multi-Tenant LLM Gateway with Token Tracking:** Design an API gateway proxy that intercepts requests and logs token consumption metrics.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  },
+  {
+    "id": 1217,
+    "name": "**Take-Home Specification 7: Speculative RAG Retrieval Pipeline:** Build a RAG system that runs parallel dense and sparse queries and compares performance with draft retrieval models.",
+    "topic": "Take-Home Coding Assignment Specifications",
+    "diff": "hard",
+    "link": "#"
+  }
+]
