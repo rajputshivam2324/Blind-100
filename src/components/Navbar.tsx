@@ -21,7 +21,7 @@ export default function Navbar() {
     <>
       <div className="nav-progress-bar" id="progressBar"></div>
 
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <div className="navbar-inner">
           {/* Logo */}
           <Link href="/" className="nav-logo">

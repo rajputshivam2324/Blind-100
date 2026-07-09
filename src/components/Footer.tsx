@@ -4,27 +4,46 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" role="contentinfo">
       <div className="footer-container">
-        <Link href="/" className="footer-logo">
-          <span className="logo-diamond"></span>
-          Blind <em>100</em>
-        </Link>
+        <div className="footer-top">
+          <Link href="/" className="footer-logo" aria-label="Blind 100 Home">
+            <span className="logo-diamond"></span>
+            Blind <em>100</em>
+          </Link>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <Link href="/tracker" className="footer-link">DSA Tracker</Link>
+            <Link href="/tracker" className="footer-link">Company-Wise</Link>
+            <Link href="/tracker" className="footer-link">Applied AI</Link>
+            <Link href="/about" className="footer-link">About</Link>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <p className="footer-tagline">
+            Free DSA interview preparation — curated problems, company-wise questions &amp; Applied AI tracker.
+          </p>
+        </div>
       </div>
 
       <style jsx>{`
         .footer {
           background: transparent;
           border-top: 1px solid var(--glass-border);
-          padding: 32px 24px;
+          padding: 40px 24px 32px;
         }
 
         .footer-container {
           max-width: 1100px;
           margin: 0 auto;
+        }
+
+        .footer-top {
           display: flex;
           align-items: center;
-          justify-content: center;
+          justify-content: space-between;
+          margin-bottom: 20px;
+          flex-wrap: wrap;
+          gap: 16px;
         }
 
         .footer-logo {
@@ -52,6 +71,47 @@ export default function Footer() {
         .footer-logo em {
           font-style: italic;
           color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-nav {
+          display: flex;
+          gap: 24px;
+        }
+
+        .footer-link {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 13px;
+          font-weight: 500;
+          color: rgba(255, 255, 255, 0.5);
+          text-decoration: none;
+          transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+          color: #90cdf4;
+        }
+
+        .footer-bottom {
+          border-top: 1px solid rgba(255, 255, 255, 0.06);
+          padding-top: 16px;
+        }
+
+        .footer-tagline {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 12px;
+          color: rgba(255, 255, 255, 0.3);
+          text-align: center;
+          line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+          .footer-top {
+            flex-direction: column;
+            align-items: center;
+          }
+          .footer-nav {
+            gap: 16px;
+          }
         }
       `}</style>
     </footer>

@@ -9,17 +9,20 @@ export default function HowItWorks() {
         <div className="quote-content">
           <div className="quote-icon">✧</div>
           
-          <h2 className="quote-sanskrit">
-            कर्मण्येवाधिकारस्ते मा फलेषु कदाचन
-          </h2>
-          
-          <p className="quote-english">
-            "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action."
-          </p>
-          
-          <div className="quote-author">
-            — Bhagavad Gita
-          </div>
+          <blockquote className="quote-block">
+            <p className="quote-sanskrit">
+              कर्मण्येवाधिकारस्ते मा फलेषु कदाचन |<br/>
+              मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि || ४७ ||
+            </p>
+            
+            <p className="quote-english">
+              &ldquo;You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself the cause of the results of your activities, and never be attached to not doing your duty.&rdquo;
+            </p>
+            
+            <footer className="quote-author">
+              — Bhagavad Gita
+            </footer>
+          </blockquote>
         </div>
       </div>
 
@@ -30,6 +33,12 @@ export default function HowItWorks() {
           margin-top: -120px; /* Overlaps with the bottom of Hero */
           margin-bottom: -120px; /* Overlaps with the top of bottom-journey */
           z-index: 10;
+        }
+
+        .quote-block {
+          margin: 0;
+          padding: 0;
+          border: none;
         }
 
         .transition-bg {

@@ -13,7 +13,7 @@ export default function Hero() {
       
       <div className="hero-content">
         <div className="badge-nature">
-          Curated for 2026
+          DSA &amp; AI — Curated for 2026
         </div>
 
         <h1 className="hero-title">
@@ -22,7 +22,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-sub">
-          The definitive collection of 217+ essential LeetCode and Applied AI questions.<br />
+          The definitive collection of 217+ essential DSA problems, company-wise questions &amp; Applied AI interview prep.<br />
           Beautifully organized so you can focus entirely on learning.
         </p>
 
